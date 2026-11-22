@@ -1,0 +1,9 @@
+# GitHub Pages (Jekyll) settings for https://demq.github.io/energatron-5000/
+theme: jekyll-theme-primer
+title: energatron-5000
+description: >-
+  Find the cheapest Australian electricity and gas plan for your home, priced on your own
+  smart meter (NEM12) data. Open source and local-first.
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap

@@ -99,8 +99,8 @@ Then clear the context and type `/next`.
 
 - Current: none
 - Last done: M.2
-- Last commit: energatron-5000 `M.2: show progress while energatron run works`
-- Checks: pytest -q 4015 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last commit: energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap` (ad hoc)
+- Checks: pytest -q 4017 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
 - Next: P9.3.2 (owner); P11 is not scheduled
 
@@ -634,6 +634,7 @@ all ✅.
 
 ## Log (newest first)
 
+- 2026-11-22 · ad hoc · GitHub Pages search setup: README links to the repo and names Australian electricity and gas and NEM12 in its intro; `_config.yml` (Primer theme, title, description, `jekyll-seo-tag`, `jekyll-sitemap`). Pages still publishes every Markdown file, so the sitemap lists TASKS.md and agent_docs too · energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap`
 - 2026-11-20 · ad hoc · README front page (hero and estimate-vs-measured SVGs, features, comparison with retailer quotes and Energy Made Easy, Mermaid diagrams, AI-agent quickstart; runbook unchanged under "Manual"); check-in and gas bill skills and `land_file` no longer say a bill needs a source (template v3; 4017 tests). Open: the owner's hand-built workspace still has the old two skills · energatron-5000 `Add a product front page to the README; let land recognise bills in the agent skills`
 - 2026-11-18 · M.2 · `energatron run` shows its phases and stages on stderr (`Progress` port, repro-log watcher, D1 rev 12; 4015 tests); reviewed, one known defect recorded under **Watch out** · energatron-5000 `M.2: show progress while energatron run works`
 - 2026-11-14 · P10.3.2 · owner: workspace locked to the web dependencies, every page and both reports checked in a browser (no findings), push with CI green; P10 ticked and archived · energatron-5000 `P10.3.2: record the owner's browser check and push; close P10`

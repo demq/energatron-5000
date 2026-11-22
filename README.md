@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <b>Find the energy plan that is actually cheapest for <i>your</i> home:<br>
-  priced on your own half-hourly meter data and gas bills, against the retail plans published for your network,<br>
+  <b>Find the Australian electricity and gas plan that is actually cheapest for <i>your</i> home:<br>
+  priced on your own half-hourly smart meter (NEM12) data and gas bills, against the retail plans published for your network,<br>
   checked against the bills you really paid, with your data never leaving your machine.</b>
 </p>
 
@@ -23,7 +23,8 @@
   <a href="#-try-it-in-two-minutes">Try the demo</a> ·
   <a href="#-use-it-with-an-ai-agent">Use it with an AI agent</a> ·
   <a href="#-how-it-compares">How it compares</a> ·
-  <a href="#the-monthly-cycle-a-new-meter-download-to-a-recommendation">Manual</a>
+  <a href="#the-monthly-cycle-a-new-meter-download-to-a-recommendation">Manual</a> ·
+  <a href="https://github.com/demq/energatron-5000">Source code on GitHub</a>
 </p>
 
 ---
