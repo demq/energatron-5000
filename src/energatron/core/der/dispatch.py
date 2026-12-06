@@ -161,7 +161,8 @@ def cheap_charge(charges: Sequence[EnergyCharge]) -> int:
 
 def default_policy(tariff: Tariff, usage: Usage) -> Policy:
     """Grid charging and hold in each season's cheapest charge; its free first block (`P1D`, priced 0) is the daily
-    allowance and sends solar to the battery first."""
+    allowance and sends solar to the battery first. A season where no charge is dearer than the cheapest (a single
+    rate) has neither: the battery stores solar and serves the house from it."""
     seasons, charges = charge_index(tariff, usage)
     length = len(usage.kwh)
     grid = np.zeros(length, dtype=bool)
@@ -170,6 +171,8 @@ def default_policy(tariff: Tariff, usage: Usage) -> Policy:
     for index, season in enumerate(tariff.seasons):
         cheap = cheap_charge(season.energy)
         charge = season.energy[cheap]
+        if all(other.blocks[0].unit_price <= charge.blocks[0].unit_price for other in season.energy):
+            continue  # nothing dearer to shift to: no grid charging, no hold, solar self-consumption only
         in_season = seasons == index
         grid |= in_season & (charges == cheap)
         first = charge.blocks[0]

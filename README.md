@@ -393,7 +393,7 @@ longitude = <longitude>
 ```
 
 ```bash
-uv run energatron denylist          # after any edit to private/config.toml
+uv run energatron denylist          # after any edit to private/config.toml; then commit private.dvc
 uv run energatron fetch-pv --dry-run
 uv run energatron fetch-pv --tilt 20 --azimuth 180
 ```
@@ -411,6 +411,7 @@ prices them with the `der_whatif` stage; the report is `data/reports/der_whatif/
 
 ```bash
 uv run energatron pipeline sync    # once after updating the tool: creates config/der_whatif.local/
+git add config/der_whatif.local/whatif.yaml && git commit -m "what-if: candidates"   # run needs it committed
 uv run energatron run
 uv run energatron whatif           # one line per scenario and candidate; --scenario <id> for one
 ```

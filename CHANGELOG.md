@@ -13,7 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   location rounded to 0.1° before the request. `private/config.toml` gains an optional `[site]` (latitude, longitude):
   `private_config` v2, read with a migration from v1; workspace template version 4 writes v2.
 - Core pieces for the what-if: the PV profile, a rule-based battery dispatch simulator, feed-in credits, STC rebate
-  rules (`der_rules/au.yaml`) and the finance measures (IRR, NPV, paybacks).
+  rules (`der_rules/au.yaml`) and the finance measures (IRR, NPV, paybacks). On a single-rate plan the battery
+  stores solar only; it charges from the grid only where a dearer time follows.
 - The `der_whatif` stage: candidate systems from `config/der_whatif.local/whatif.yaml` (created with a README by
   `pipeline sync`) priced over the reference year in every scenario, with STCs, net cost, IRR, NPV and paybacks, into
   `data/reports/der_whatif/` (`whatif.json`, `pv_profile.json` and a self-contained `index.html`). Without the file it

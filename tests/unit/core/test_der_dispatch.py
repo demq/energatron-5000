@@ -278,6 +278,41 @@ def test_default_policy_charges_and_holds_in_the_free_window_with_its_allowance(
     assert found.day.tolist()[24] == found.day.tolist()[0] + 1
 
 
+def _with_energy(*charges: EnergyCharge) -> Tariff:
+    tariff = _free_midday_tariff()
+    season = tariff.seasons[0].model_copy(update={"energy": charges})
+    return tariff.model_copy(update={"seasons": (season,)})
+
+
+def test_a_single_rate_season_neither_grid_charges_nor_holds() -> None:
+    """With nothing dearer to shift to, the battery only stores solar and serves the house from it."""
+    flat = EnergyCharge(
+        label="ALL",
+        windows=(_window(0, 1440),),
+        block_period="P1D",
+        blocks=(Block(volume_kwh=None, unit_price=Decimal("0.3")),),
+    )
+    found = default_policy(_with_energy(flat), prepare_usage(_usage_frame()))
+    assert not found.grid_charge.any()
+    assert not found.hold.any()
+    assert not found.pv_first.any()
+    assert set(found.allowance_kwh.tolist()) == {math.inf}
+
+
+def test_charges_at_one_price_neither_grid_charge_nor_hold() -> None:
+    def charge(label: str, start: int, end: int) -> EnergyCharge:
+        return EnergyCharge(
+            label=label,
+            windows=(_window(start, end),),
+            block_period="P1D",
+            blocks=(Block(volume_kwh=None, unit_price=Decimal("0.3")),),
+        )
+
+    found = default_policy(_with_energy(charge("A", 0, 720), charge("B", 720, 1440)), prepare_usage(_usage_frame()))
+    assert not found.grid_charge.any()
+    assert not found.hold.any()
+
+
 # Properties (P12 spec §4.5)
 
 _values = st.floats(min_value=0, max_value=5, allow_nan=False)

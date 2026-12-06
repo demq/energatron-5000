@@ -135,7 +135,10 @@ engine does; `engine.charge_index(tariff, usage) → (season, charge)` arrays, a
 charge** of a season is the one with the lowest first-block price (ties: the one with the most minutes). `grid_charge` =
 intervals in the cheap charge; `hold` = `grid_charge`; `allowance_kwh` = the cheap charge's first block volume when that
 block is priced 0 with a `P1D` period, else none; `pv_first_in_window` = that block is priced 0. The config (§9.2) may
-switch grid charging off or replace windows with explicit `HH:MM-HH:MM` ranges on the local clock.
+switch grid charging off or replace windows with explicit `HH:MM-HH:MM` ranges on the local clock. As built in P12.3.1:
+a season where no charge's first block is dearer than the cheap charge's (a single rate, or every charge at one price)
+gets no grid charging, hold or `pv_first` (nothing to shift to); the battery stores solar and serves the house from it.
+Without this a flat plan grid-charged and held all day, so the battery never discharged.
 
 ### 4.4 Statistics
 
