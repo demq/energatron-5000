@@ -96,6 +96,10 @@
   applied: `energatron serve` is read-only and loopback-only with a per-launch token; FastAPI calls the shared read
   paths in process; the pages are server-rendered with no script frontend; the JSON API answers the CLI's envelope
   (§12, §14.6, §14.7, §15).
+  2026-12-06 rev 20 — P12 solar and battery what-if spec (`../2026-12/2026-12-06_p12-solar-battery-whatif-spec.md`)
+  approved, from the brief of the same date: a PVGIS profile landed by `energatron fetch-pv` (location rounded to 0.1°),
+  a rule-based dispatch simulator, a separate feed-in credit, dated STC rules as package data, finance, the
+  `der_whatif` stage and `energatron whatif`; §16 Q7 answered (§15, §16).
 - **Scope:** Electricity usage analysis from SA Power Networks (SAPN) interval data, gas usage from monthly bills,
   and comparison of retail offers (electricity, gas, and electricity + gas combos), with end-to-end traceability
   from every recommendation back to the exact data, offers and code that produced it.
@@ -1159,9 +1163,10 @@ added without refactoring the core.
 | **P8 Open-source readiness** | Workspace template + `energatron init` / `--demo` / `upgrade` / `migrate`; region profiles; `diagnose --redacted`; README quickstart, CONTRIBUTING, release workflow | A new user on a clean Mac gets from README to a demo report in under 15 minutes; the demo end-to-end test runs in CI (made concrete as the P8 spec §13) |
 | **P9 Agent interface** *(later)* | Local MCP server over the services; workspace skills/commands; agent-assisted bill transcription with validators and `extracted_by` | An agent completes a "monthly check-in" using only the tools, without reading `private/` or raw intervals (made concrete as the P9 spec §11) |
 | **P10 Local web UI** *(later)* | `energatron serve`: FastAPI + frontend over the services | All CLI read paths are available in the browser; no new logic outside adapters (made concrete as the P10 spec §11) |
+| **P12 Solar and battery what-if** | PVGIS profile (`fetch-pv`), dispatch simulation, feed-in credit, STC rebates, finance (IRR, NPV, payback), the `der_whatif` stage and report, `energatron whatif` | A what-if over generated data reproduces hand-checked answers, and the owner's workspace prices at least one candidate (made concrete as the P12 spec §13) |
 | **P11 Hosted service** *(only if justified)* | Postgres/S3 implementations of the ports, job queue, auth, tenancy, privacy compliance | Separate design doc and security review before any build |
 
-P9 and P10 started 2026-11-14; P11 is not scheduled. They are listed so that P0–P7 leave the right seams.
+P9 and P10 started 2026-11-14; P12 started 2026-12-06; P11 is not scheduled. They are listed so that P0–P7 leave the right seams.
 
 ---
 
@@ -1179,7 +1184,8 @@ P9 and P10 started 2026-11-14; P11 is not scheduled. They are listed so that P0�
    yes and also reports "without".
 6. **Brands to track:** default is every retailer serving SAPN residential customers in the AER list.
 7. **Solar, battery or EV** within the next year or two? If so, FiT/export modelling and EV plans (e.g. free
-   overnight windows) move up the priority list.
+   overnight windows) move up the priority list. (Answered 2026-12-06 for solar and batteries by P12: the what-if
+   models export and dispatch; EV charging stays out.)
 8. **iCloud Advanced Data Protection:** decided 2026-10-23 — already on.
 9. **Workspace git history:** decided 2026-10-23 — kept local, backed up as `git bundle` files in iCloud (rev 5).
 10. **Tool repo visibility:** decided 2026-10-23 — private on GitHub until P8.

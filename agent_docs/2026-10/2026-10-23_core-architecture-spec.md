@@ -35,6 +35,10 @@
   `NullProgress` and `duration()` in `services/progress.py`; `ServiceContext.progress`; `DvcRunner` follows the
   repro log and reports each stage's start and end; `run` prints its phases and stages on stderr in human mode
   (§4.5, §4.8, §8.4), edited in place
+  2026-12-06 rev 13 (P12.1.1): the additive changes the P12 spec (`../2026-12/2026-12-06_p12-solar-battery-whatif-spec.md`)
+  §11 lists: `core/der/`, `core/models/der.py`, `der_rules/`, the `PvProvider` port and `adapters/pv/`,
+  `ServiceContext.pv`, `fetch_pv` and `whatif` services, the `der_whatif` stage, the new kinds and the two P12 warnings,
+  edited in place
 - **Deliverable:** D1 of [`2026-10-23_handover-next-planning-stage.md`](2026-10-23_handover-next-planning-stage.md) §8
 - **Builds on:** [`2026-10-23_data-pipeline-plan.md`](2026-10-23_data-pipeline-plan.md) rev 6, called "the plan"
 - **For:** the agent or person implementing P0 and P1, and every later phase spec
@@ -165,9 +169,11 @@ src/energatron/
 │   ├── ranking.py  bundle_rules.py  recommendation_report.py  models/recommend.py                 P6
 │   └── operations.py  (reminders, the cheaper-plan test, notifications, the launchd plist)          P7
 │   └── workspace_template.py  toml_text.py  (P8 spec §3.2, §7)                                   P8
+│   └── der/{pv,dispatch,feed_in,rebates,finance,whatif}.py  models/der.py  (P12 spec §3-§9)     P12
 ├── ports/                   typing.Protocol definitions only (§4)
 │   └── catalog.py  blobs.py  sources.py  vcs.py  pipeline.py  offers.py  clock.py                P0
 │       setup.py  (`WorkspaceSetup`: `init`'s git, uv, DVC and pre-commit steps)                  P8
+│       pv.py  (`PvProvider`: PVGIS hourly output, P12 spec §8)                                   P12
 ├── services/                use cases; local file I/O only at paths passed in
 │   ├── context.py           ServiceContext (§4.8)                                                 P0
 │   ├── files.py             atomic writes; JSON, JSONL and Parquet helpers (§12)                  P0
@@ -183,6 +189,7 @@ src/energatron/
 │   ├── status.py  landing.py  watch.py                                                           P7
 │   ├── init.py  demo.py  upgrade.py  migrate.py  diagnose.py  (P8 spec §4-§8)                    P8
 │   └── datasets.py  usage_summary.py  compare.py  explain.py  (P9 spec §3)                      P9
+│   └── fetch_pv.py  whatif.py  stages/der_whatif.py  (P12 spec §8-§10)                           P12
 ├── adapters/
 │   ├── wiring.py            composition root: build_context() (P0), code_fingerprint() (P1)       P0
 │   │                        notifier(), launchd() (P7)
@@ -199,11 +206,13 @@ src/energatron/
 │   ├── vcs/                 git_dvc.py                                                            P0
 │   ├── pipeline/            dvc_runner.py, fingerprint.py, closure.py (§11)                       P1
 │   ├── offers/              cdr.py (CdrProvider); sources/ gains cdr_index.py, offer_manual.py    P4
+│   ├── pv/                  pvgis.py (PvProvider); sources/ gains pv_pvgis.py (P12 spec §8)       P12
 │   │                        sources/ gains gas_bill_record.py; cli/commands/ gains gas_bill.py    P5
 │   └── cli/                 app.py, output.py (envelope, redaction), commands/                    P0
 ├── regions/                 package data: sa.yaml                                                 P1
 ├── offer_rules/             package data: curated public offer rules                              P4
 ├── bundle_rules/            package data: curated dual-fuel bundle rules (P6 spec §5.1)           P6
+├── der_rules/               package data: dated STC rules, au.yaml (P12 spec §6.1)               P12
 └── templates/workspace/     package data: `.tmpl` files `energatron init` writes (P8 spec §3)    P8
 ```
 
@@ -298,6 +307,7 @@ modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
 
 [importlinter:contract:cli-via-wiring]
 name = CLI reaches driven adapters only through wiring
@@ -309,6 +319,7 @@ forbidden_modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
 allow_indirect_imports = True
 
 [importlinter:contract:mcp-via-cli]
@@ -660,6 +671,7 @@ class ServiceContext:
     clock: Clock
     offers: Mapping[str, OfferProvider] = field(default_factory=dict)   # P4
     progress: Progress = field(default_factory=NullProgress)          # rev 12: what a long service is doing
+    pv: PvProvider | None = None                                      # rev 13 (P12): PVGIS, for fetch-pv only
 ```
 
 - `Progress` (`ports/progress.py`, rev 12): `step(message)`, `stage_started(name, position, total)` and
@@ -834,6 +846,7 @@ class EnergatronError(Exception):
   - Warnings added in P7: `W_LANDING_NEW`, `W_LANDING_LANDED`, `W_RUN_BEHIND`, `W_OFFERS_STALE`, `W_RECHECK_DUE`,
     `W_DRILL_DUE` (P7 spec §11).
   - Warning added in P8: `W_TEMPLATE_MODIFIED` (P8 spec §11).
+  - Warnings added in P12: `W_DER_NO_PV`, `W_DER_PV_MISMATCH` (P12 spec §9.3).
 
 | Exit | Category | Meaning | Codes needed in P0–P1 |
 |---|---|---|---|

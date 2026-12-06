@@ -98,19 +98,20 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: M.2
-- Last commit: energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap` (ad hoc)
+- Last done: P12.1.1
+- Last commit: energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`
 - Checks: pytest -q 4017 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P9.3.2 (owner); P11 is not scheduled
+- Next: P12.2.1; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
 **Where we are**
-- P0-P8 and P10 are done and archived; the tool repo is public. P9 waits only on P9.3.2 (owner: a real agent
-  check-in, push, backup). P11 is not scheduled; the next agent work comes from an owner request or a new phase.
+- P0-P8 and P10 are done and archived; the tool repo is public. P9 waits only on P9.3.2 (owner). P12 (solar and battery
+  what-if) is under way on the owner's instruction of 2026-12-06: spec approved, build next. P11 is not scheduled.
 
 **Read first** (for the next session)
+- P12: its spec `agent_docs/2026-12/2026-12-06_p12-solar-battery-whatif-spec.md` (the section of the sub-task), D1 rev 13.
 - P9.3.2: its lines under P9 below. For any change to the web UI: the P10 spec
   (`agent_docs/2026-11/2026-11-14_p10-local-web-ui-spec.md`) and D1 rev 11 §3 (the `http` contracts), §8.4, §8.5, §8.7.
 
@@ -632,8 +633,74 @@ transcription that deterministic checks accept or reject, with `extracted_by` re
 Archived verbatim in `agent_docs/2026-11/2026-11-14_tasks-archive-p10.md`: P10.1.1, P10.2.1–P10.2.4, P10.3.1–P10.3.2,
 all ✅.
 
+### P12: Solar and battery what-if 🔄
+
+From the brief `agent_docs/2026-12/2026-12-06_solar-battery-what-if-brief.md` (plan rev 20 adds the phase to §15):
+simulate candidate solar and battery systems on the household's reference year, price them with the engine plus a
+feed-in credit, apply the STC rebates and work out IRR, NPV and payback under scenarios. Started on the owner's
+instruction of 2026-12-06 to plan and build the brief as a phase (`/phase` rules). D1 binds all code. The owner keeps
+the real location, candidates, push and backups.
+
+#### P12.1 P12 spec ✅
+- ✅ **P12.1.1** Draft the P12 spec.
+  - Refs: the brief; plan §15, §16; D1 §2-§5, §9; the P4 spec §5, §7, §9; the P10 spec §3.
+  - Files: `agent_docs/2026-12/2026-12-06_p12-solar-battery-whatif-spec.md`, the brief, the plan and D1 (revision lines
+    and edits), `TASKS.md`.
+  - Done when: the spec is approved and the build and acceptance sub-tasks are added from it.
+  - Handover: P12 spec approved on the owner's instruction (self-review: feed-in separate from `Tariff`, location rounded
+    to 0.1° before the request, STC zone an input); plan rev 20, D1 rev 13. Watch: STC figures are public data, re-check.
+
+#### P12.2 Build ⬜
+- ⬜ **P12.2.1** PV profile and dispatch.
+  - `core/der/{__init__,pv,dispatch}.py`, `core/models/der.py` (`System`, `PolicyFlags`, `PvProfile` v1),
+    `engine.charge_index`; tests incl. the Hypothesis properties.
+  - Refs: the P12 spec §3, §4; the P4 spec §7.1.
+  - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/core/engine.py`,
+    `tests/unit/core/der/`.
+  - Done when: the standard checks pass; the §4.5 cases and properties pass.
+- ⬜ **P12.2.2** Feed-in, rebates, finance.
+  - `core/der/{feed_in,rebates,finance}.py`, `der_rules/au.yaml` (`stc_rules` v1), `Line` gains `feed_in`.
+  - Refs: the P12 spec §5, §6, §7.
+  - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/core/engine.py`,
+    `src/energatron/der_rules/`, `pyproject.toml` (package data, if needed), `tests/unit/core/der/`.
+  - Done when: the standard checks pass; the taper, date-step, IRR and NPV tests pass.
+- ⬜ **P12.2.3** PVGIS source and `energatron fetch-pv`.
+  - `SourceType.PV_PVGIS` (public), parser, `ports/pv.py`, `adapters/pv/pvgis.py`, `ServiceContext.pv`, `private_config`
+    v2 (`[site]`), `services/fetch_pv.py`, the command, `.importlinter`, `sa.yaml` parsers, CHANGELOG.
+  - Refs: the P12 spec §8; D1 §3, §4.8, §5; the P4 spec §3.2.
+  - Files: `src/energatron/core/models/{catalog,private}.py`, `src/energatron/ports/pv.py`, `src/energatron/adapters/pv/`,
+    `src/energatron/adapters/sources/`, `src/energatron/adapters/{wiring.py,cli/}`, `src/energatron/services/`,
+    `src/energatron/regions/sa.yaml`, `.importlinter`, `tests/`, `CHANGELOG.md`.
+  - Done when: the standard checks pass; a generated response lands through a fake provider; `--dry-run` makes no
+    request; no coordinate appears in any result or log.
+- ⬜ **P12.2.4** The `der_whatif` stage.
+  - `core/der/whatif.py`, `der_whatif_config` v1, `der_whatif` v1, `services/stages/der_whatif.py`, registry, `pipeline
+    sync` creating `config/der_whatif.local/`, the HTML report, the `dvc.yaml` golden.
+  - Refs: the P12 spec §9; D1 §9.
+  - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/services/stages/`,
+    `src/energatron/services/pipeline_sync.py`, `tests/`, `CHANGELOG.md`.
+  - Done when: the standard checks pass; the stage runs on a generated workspace and prices a candidate.
+- ⬜ **P12.2.5** `energatron whatif`.
+  - `services/whatif.py` (`whatif_result` v1), the read path in `adapters/reads.py`, the command, README section.
+  - Refs: the P12 spec §10; the P10 spec §3; the P9 spec §3.
+  - Files: `src/energatron/services/whatif.py`, `src/energatron/adapters/{reads.py,cli/}`, `tests/`, `README.md`,
+    `CHANGELOG.md`.
+  - Done when: the standard checks pass; `energatron whatif --json` prints one envelope in a scratch demo workspace.
+
+#### P12.3 Acceptance ⬜
+- ⬜ **P12.3.1** P12 acceptance (agent part).
+  - Refs: the P12 spec §13 (agent).
+  - Files: `TASKS.md`.
+  - Done when: the agent checks pass; `TASKS.md` gets counts and pass/fail only.
+- ⬜ **P12.3.2** Owner: a real what-if.
+  - Why: the location, the candidates and their quotes, pushing and backups are the owner's.
+  - Refs: the P12 spec §13 (owner).
+  - Files: none.
+  - Done when: the owner reports the report built in their workspace, the push and the backup.
+
 ## Log (newest first)
 
+- 2026-12-06 · P12.1.1 · P12 spec approved from the solar and battery brief; plan rev 20, D1 rev 13 · self-review · energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`
 - 2026-11-22 · ad hoc · GitHub Pages search setup: README links to the repo and names Australian electricity and gas and NEM12 in its intro; `_config.yml` (Primer theme, title, description, `jekyll-seo-tag`, `jekyll-sitemap`). Pages still publishes every Markdown file, so the sitemap lists TASKS.md and agent_docs too · energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap`
 - 2026-11-20 · ad hoc · README front page (hero and estimate-vs-measured SVGs, features, comparison with retailer quotes and Energy Made Easy, Mermaid diagrams, AI-agent quickstart; runbook unchanged under "Manual"); check-in and gas bill skills and `land_file` no longer say a bill needs a source (template v3; 4017 tests). Open: the owner's hand-built workspace still has the old two skills · energatron-5000 `Add a product front page to the README; let land recognise bills in the agent skills`
 - 2026-11-18 · M.2 · `energatron run` shows its phases and stages on stderr (`Progress` port, repro-log watcher, D1 rev 12; 4015 tests); reviewed, one known defect recorded under **Watch out** · energatron-5000 `M.2: show progress while energatron run works`
