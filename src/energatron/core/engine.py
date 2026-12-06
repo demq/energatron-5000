@@ -194,6 +194,18 @@ def price(
     return Bill(lines=tuple(lines), one_off_credit=one_off_credit(tariff.discounts))
 
 
+def charge_index(tariff: Tariff, usage: Usage) -> tuple[npt.NDArray[np.int16], npt.NDArray[np.int16]]:
+    """The season and energy charge `price` puts each interval in (§7.1): the season by the `MM-DD` on the first
+    season's clock, the charge by the week minute on the season's own clock (P12 spec §4.3)."""
+    compiled = _Compiled.of(tariff)
+    seasons = compiled.season_of_md[usage.clocks[tariff.seasons[0].clock].md]
+    charges = np.full(len(usage.kwh), -1, dtype=np.int16)
+    for index, season in enumerate(tariff.seasons):
+        rows = seasons == index
+        charges[rows] = compiled.charge_of[index][usage.clocks[season.clock].week_minute[rows]]
+    return seasons, charges
+
+
 @dataclass(frozen=True)
 class _Compiled:
     """Lookups built once per tariff: the season of each `MM-DD`, and per season the charge of each week minute."""

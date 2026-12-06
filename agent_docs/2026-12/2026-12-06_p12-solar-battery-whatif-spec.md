@@ -103,7 +103,9 @@ Policy{grid_charge: bool[n] (grid charging allowed), hold: bool[n] (no discharge
 simulate(load_kwh[n], pv_kwh[n], minutes[n], system, policy) -> Dispatch{import_kwh, export_kwh, soc_kwh (end of each
        interval), pv_to_battery, grid_to_battery, discharge, curtailed} (float arrays)
 ```
-`System` and `Policy`'s scalar part are frozen models; the arrays are numpy. Validation (`E_INVALID_INPUT`, field named):
+`System` is a frozen model; `Policy` is a frozen dataclass of numpy arrays. As built in P12.2.1, `allowance_kwh` and
+`pv_first_in_window` are per-interval arrays too (`allowance_kwh` read at each day's first interval, `inf` for none), so a
+tariff whose seasons differ needs no special case; the field is named `pv_first`. Validation (`E_INVALID_INPUT`, field named):
 `inverter_kw` > 0 when `pv_kwp` or `battery_kwh` > 0; `pv_kwp ≤ 1.33 × inverter_kw` (the 133% rule, brief §3: validated,
 not computed around); arrays the same length.
 
@@ -138,9 +140,10 @@ switch grid charging off or replace windows with explicit `HH:MM-HH:MM` ranges o
 ### 4.4 Statistics
 
 Per month (local date) and for the year: PV generated, PV to house, PV to battery, grid to battery, discharge, export,
-curtailed, import, equivalent full cycles (discharge / usable kWh), and **full at peak start**: the share of days whose
-SoC at the first interval after the last `hold` interval of the day is ≥ 99% of usable (brief §3: oversizing shows up
-here). No hold on a day → the day isn't counted.
+curtailed, import, equivalent full cycles (discharge / usable kWh), and **full at peak start**: the share of hold runs
+(each stretch of consecutive `hold` intervals) whose SoC at the run's end is ≥ 99% of usable (brief §3: oversizing shows
+up here). As built in P12.2.1, runs replace days, so an overnight hold crossing midnight counts once; a run still open at
+the last interval isn't counted.
 
 ### 4.5 Tests
 

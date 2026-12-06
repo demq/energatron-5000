@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P12.1.1
-- Last commit: energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`
-- Checks: pytest -q 4017 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P12.2.1
+- Last commit: energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`
+- Checks: pytest -q 4057 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P12.2.1; P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.2.2; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -650,14 +650,17 @@ the real location, candidates, push and backups.
   - Handover: P12 spec approved on the owner's instruction (self-review: feed-in separate from `Tariff`, location rounded
     to 0.1° before the request, STC zone an input); plan rev 20, D1 rev 13. Watch: STC figures are public data, re-check.
 
-#### P12.2 Build ⬜
-- ⬜ **P12.2.1** PV profile and dispatch.
+#### P12.2 Build 🔄
+- ✅ **P12.2.1** PV profile and dispatch.
   - `core/der/{__init__,pv,dispatch}.py`, `core/models/der.py` (`System`, `PolicyFlags`, `PvProfile` v1),
     `engine.charge_index`; tests incl. the Hypothesis properties.
   - Refs: the P12 spec §3, §4; the P4 spec §7.1.
   - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/core/engine.py`,
-    `tests/unit/core/der/`.
+    `tests/unit/core/test_der_{pv,dispatch}.py`, `tests/fixtures/make_pvgis.py`, `tests/fixtures/schemas/pv_profile/`.
   - Done when: the standard checks pass; the §4.5 cases and properties pass.
+  - Handover: `core/der/{pv,dispatch}.py`, `System`, `PvProfile` v1, `engine.charge_index`, `make_pvgis` (4057 tests).
+    Decision: policy allowance and `pv_first` per interval; full-at-peak per hold run (spec updated). Watch: pandas gives
+    `datetime64[us]`; convert to ns before `int64`.
 - ⬜ **P12.2.2** Feed-in, rebates, finance.
   - `core/der/{feed_in,rebates,finance}.py`, `der_rules/au.yaml` (`stc_rules` v1), `Line` gains `feed_in`.
   - Refs: the P12 spec §5, §6, §7.
@@ -700,6 +703,7 @@ the real location, candidates, push and backups.
 
 ## Log (newest first)
 
+- 2026-12-06 · P12.2.1 · PV profile from PVGIS, rule-based dispatch with DC-coupled solar charging, default policy from the tariff, `engine.charge_index`; 4057 tests · self-review · energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`
 - 2026-12-06 · P12.1.1 · P12 spec approved from the solar and battery brief; plan rev 20, D1 rev 13 · self-review · energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`
 - 2026-11-22 · ad hoc · GitHub Pages search setup: README links to the repo and names Australian electricity and gas and NEM12 in its intro; `_config.yml` (Primer theme, title, description, `jekyll-seo-tag`, `jekyll-sitemap`). Pages still publishes every Markdown file, so the sitemap lists TASKS.md and agent_docs too · energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap`
 - 2026-11-20 · ad hoc · README front page (hero and estimate-vs-measured SVGs, features, comparison with retailer quotes and Energy Made Easy, Mermaid diagrams, AI-agent quickstart; runbook unchanged under "Manual"); check-in and gas bill skills and `land_file` no longer say a bill needs a source (template v3; 4017 tests). Open: the owner's hand-built workspace still has the old two skills · energatron-5000 `Add a product front page to the README; let land recognise bills in the agent skills`
