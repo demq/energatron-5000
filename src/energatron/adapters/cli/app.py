@@ -25,6 +25,7 @@ from energatron.adapters.cli.commands import (
     diagnose,
     explain,
     fetch_offers,
+    fetch_pv,
     fingerprint,
     gas_bill,
     init,
@@ -82,6 +83,7 @@ app.add_typer(pipeline.app, name="pipeline")
 app.command("verify")(verify.verify)
 app.command("land")(land.land)
 app.command("fetch-offers")(fetch_offers.fetch_offers)
+app.command("fetch-pv")(fetch_pv.fetch_pv)
 app.add_typer(offers.app, name="offers")
 app.add_typer(gas_bill.app, name="gas-bill")
 app.command("run")(run.run)

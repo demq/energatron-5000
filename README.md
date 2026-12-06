@@ -381,6 +381,27 @@ uv run energatron run
 your distributor (and postcode, from the private config), and lands only plans that changed, in one commit.
 `offers diff` shows what changed between each plan's two newest snapshots (`--plan <plan ID>` for one plan).
 
+## Solar and battery what-if
+
+Add the site to `private/config.toml` (only `fetch-pv` reads it, and it rounds both values to 0.1°, about 10 km, before
+anything leaves your machine):
+
+```toml
+[site]
+latitude = <latitude>     # decimal degrees, negative south of the equator
+longitude = <longitude>
+```
+
+```bash
+uv run energatron denylist          # after any edit to private/config.toml
+uv run energatron fetch-pv --dry-run
+uv run energatron fetch-pv --tilt 20 --azimuth 180
+```
+
+`fetch-pv` asks the EU's PVGIS service for a 1 kWp array's hourly output at the site, averaged over ten years of
+weather (2014-2023 by default), and lands the response. `--azimuth` is PVGIS's aspect: 0 faces south, 90 west, -90
+east, 180 north (the default south of the equator). Nothing it prints holds a coordinate.
+
 ## Deciding and switching
 
 The recommendation says `switch` or `stay`, whether that holds under the sensitivity checks (`robust`), and a date to

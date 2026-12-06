@@ -1,0 +1,14 @@
+{
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "dataset_id": "pv_pvgis-20231231T230000-0123abcd",
+  "dry_run": false,
+  "end_year": 2023,
+  "kind": "fetch_pv_result",
+  "loss_pct": 14.0,
+  "rounded": true,
+  "rows": 87648,
+  "schema_version": 1,
+  "start_year": 2014,
+  "tilt": 20.0,
+  "azimuth": 180.0
+}

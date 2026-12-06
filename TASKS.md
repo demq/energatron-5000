@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P12.2.2
-- Last commit: energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`
-- Checks: pytest -q 4100 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P12.2.3
+- Last commit: energatron-5000 `P12.2.3: add the PVGIS source and energatron fetch-pv`
+- Checks: pytest -q 4123 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P12.2.3; P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.2.4; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -670,7 +670,7 @@ the real location, candidates, push and backups.
   - Handover: `core/der/{feed_in,rebates,finance}.py`, `der_rules/au.yaml` (`stc_rules` v1, `StcRules` in `rebates.py`),
     `Line` gains `feed_in` (4100 tests). Decision: STCs in `Decimal` so whole products aren't floored short. Watch: the
     2025 factor row and the 2027-2030 steps come from secondary sources; the owner should check them.
-- ⬜ **P12.2.3** PVGIS source and `energatron fetch-pv`.
+- ✅ **P12.2.3** PVGIS source and `energatron fetch-pv`.
   - `SourceType.PV_PVGIS` (public), parser, `ports/pv.py`, `adapters/pv/pvgis.py`, `ServiceContext.pv`, `private_config`
     v2 (`[site]`), `services/fetch_pv.py`, the command, `.importlinter`, `sa.yaml` parsers, CHANGELOG.
   - Refs: the P12 spec §8; D1 §3, §4.8, §5; the P4 spec §3.2.
@@ -679,6 +679,10 @@ the real location, candidates, push and backups.
     `src/energatron/regions/sa.yaml`, `.importlinter`, `tests/`, `CHANGELOG.md`.
   - Done when: the standard checks pass; a generated response lands through a fake provider; `--dry-run` makes no
     request; no coordinate appears in any result or log.
+  - Handover: `pv_pvgis` source (public) + parser, `PvProvider`/`PvgisProvider` (`ENERGATRON_PVGIS_ROOT`),
+    `ServiceContext.pv`, `private_config` v2 `[site]`, `fetch-pv`, template v4, README section (4123 tests). Decision:
+    `init` writes v2 so `migrate` stays a no-op. Watch: editing `private/config.toml` needs `energatron denylist` before
+    the next commit; fetch-pv defaults come from options until P12.2.4.
 - ⬜ **P12.2.4** The `der_whatif` stage.
   - `core/der/whatif.py`, `der_whatif_config` v1, `der_whatif` v1, `services/stages/der_whatif.py`, registry, `pipeline
     sync` creating `config/der_whatif.local/`, the HTML report, the `dvc.yaml` golden.
@@ -706,6 +710,7 @@ the real location, candidates, push and backups.
 
 ## Log (newest first)
 
+- 2026-12-06 · P12.2.3 · `pv_pvgis` source, PVGIS provider, `private_config` v2 `[site]`, `energatron fetch-pv` (location rounded to 0.1°), template v4; ran against a local fake PVGIS in a scratch demo; 4123 tests · self-review · energatron-5000 `P12.2.3: add the PVGIS source and energatron fetch-pv`
 - 2026-12-06 · P12.2.2 · feed-in credits apart from `Tariff`, STC rules as package data (taper, date steps, deeming years), cash flows, NPV, IRR, paybacks; 4100 tests · self-review · energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`
 - 2026-12-06 · P12.2.1 · PV profile from PVGIS, rule-based dispatch with DC-coupled solar charging, default policy from the tariff, `engine.charge_index`; 4057 tests · self-review · energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`
 - 2026-12-06 · P12.1.1 · P12 spec approved from the solar and battery brief; plan rev 20, D1 rev 13 · self-review · energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`

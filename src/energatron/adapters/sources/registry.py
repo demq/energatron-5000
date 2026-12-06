@@ -7,6 +7,7 @@ from energatron.adapters.sources.cdr_index import OFFER_CDR_INDEX
 from energatron.adapters.sources.cdr_plan import OFFER_CDR
 from energatron.adapters.sources.gas_bill_record import GAS_BILL_RECORD
 from energatron.adapters.sources.offer_manual import OFFER_MANUAL
+from energatron.adapters.sources.pv_pvgis import PV_PVGIS
 from energatron.adapters.sources.retailer_txn import RETAILER_TXN
 from energatron.adapters.sources.retailer_usage import RETAILER_USAGE
 from energatron.adapters.sources.sapn_nem12 import SAPN_INTERVAL
@@ -26,9 +27,10 @@ PARSERS: Final[tuple[SourceParser, ...]] = (
     OFFER_CDR,
     OFFER_CDR_INDEX,
     OFFER_MANUAL,
+    PV_PVGIS,
 )
-"""The registered parsers: P1's seven (D3 §5), P4's two (P4 spec §3.3, §5.3) and P5's `gas_bill_record` (P5 spec
-§3.2)."""
+"""The registered parsers: P1's seven (D3 §5), P4's two (P4 spec §3.3, §5.3), P5's `gas_bill_record` (P5 spec §3.2)
+and P12's `pv_pvgis` (P12 spec §8)."""
 
 
 def parsers_for(profile: RegionProfile, parsers: tuple[SourceParser, ...] = PARSERS) -> tuple[SourceParser, ...]:

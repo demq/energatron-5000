@@ -65,7 +65,7 @@ def test_1_a_stage_can_depend_on_a_catalog_inside_a_tracked_raw_directory(tmp_pa
     assert status["index"] == [{"changed deps": {catalog: "modified"}}]
 
 
-def test_2_adding_all_ten_unchanged_raw_directories_again_rewrites_no_pointer(tmp_path: Path) -> None:
+def test_2_adding_all_eleven_unchanged_raw_directories_again_rewrites_no_pointer(tmp_path: Path) -> None:
     """Passes, confirmed by the owner on 2026-10-30: DVC 3.67.1 writes every pointer file again with the same bytes,
     so only its mtime changes. Git sees no change and no commit follows, which is what `land` relies on (D3 §7.3)."""
     scratch = make_scratch(tmp_path, remote=False)
@@ -74,7 +74,7 @@ def test_2_adding_all_ten_unchanged_raw_directories_again_rewrites_no_pointer(tm
     dvc(scratch.root, "add", "--quiet", *dirs)
     scratch.commit_all()
     pointers = sorted(scratch.root.glob("data/raw/*.dvc"))
-    assert len(pointers) == len(SourceType) == 10
+    assert len(pointers) == len(SourceType) == 11
     contents = {path: path.read_bytes() for path in pointers}
     time.sleep(1)
     dvc(scratch.root, "add", "--quiet", *dirs)

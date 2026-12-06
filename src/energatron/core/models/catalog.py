@@ -32,14 +32,17 @@ class SourceType(StrEnum):
     OFFER_CDR = "offer_cdr"
     OFFER_CDR_INDEX = "offer_cdr_index"
     OFFER_MANUAL = "offer_manual"
+    PV_PVGIS = "pv_pvgis"  # P12 spec §8
     RETAILER_TXN = "retailer_txn"
     RETAILER_USAGE = "retailer_usage"
     SAPN_INTERVAL = "sapn_interval"
     SAPN_SUMMARY = "sapn_summary"
 
 
-PUBLIC_SOURCES: Final[frozenset[SourceType]] = frozenset({SourceType.OFFER_CDR, SourceType.OFFER_CDR_INDEX})
-"""Public data, exempt from the premises check (D3 §6)."""
+PUBLIC_SOURCES: Final[frozenset[SourceType]] = frozenset(
+    {SourceType.OFFER_CDR, SourceType.OFFER_CDR_INDEX, SourceType.PV_PVGIS}
+)
+"""Public data, exempt from the premises check (D3 §6). A PVGIS response holds a location rounded to 0.1° (P12 §8)."""
 
 type Evidence = Literal["filename", "content"]
 type DetectorEvidence = Literal["filename", "content", "option"]

@@ -267,12 +267,13 @@ def test_source_types_and_public_sources() -> None:
         "offer_cdr",
         "offer_cdr_index",
         "offer_manual",
+        "pv_pvgis",
         "retailer_txn",
         "retailer_usage",
         "sapn_interval",
         "sapn_summary",
     ]
-    assert frozenset({SourceType.OFFER_CDR, SourceType.OFFER_CDR_INDEX}) == PUBLIC_SOURCES
+    assert frozenset({SourceType.OFFER_CDR, SourceType.OFFER_CDR_INDEX, SourceType.PV_PVGIS}) == PUBLIC_SOURCES
 
 
 def test_coverage_is_ordered() -> None:

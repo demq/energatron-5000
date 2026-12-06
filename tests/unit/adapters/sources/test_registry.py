@@ -10,6 +10,7 @@ from energatron.adapters.sources.cdr_index import OFFER_CDR_INDEX
 from energatron.adapters.sources.cdr_plan import OFFER_CDR
 from energatron.adapters.sources.gas_bill_record import GAS_BILL_RECORD
 from energatron.adapters.sources.offer_manual import OFFER_MANUAL
+from energatron.adapters.sources.pv_pvgis import PV_PVGIS
 from energatron.adapters.sources.registry import PARSERS, parsers_for
 from energatron.adapters.sources.retailer_txn import RETAILER_TXN
 from energatron.adapters.sources.retailer_usage import RETAILER_USAGE
@@ -51,6 +52,7 @@ ALL = (
     OFFER_CDR,
     OFFER_CDR_INDEX,
     OFFER_MANUAL,
+    PV_PVGIS,
 )
 P1_SOURCES = {
     SourceType.ELEC_BILL,
@@ -61,10 +63,15 @@ P1_SOURCES = {
     SourceType.SAPN_INTERVAL,
     SourceType.SAPN_SUMMARY,
 }
-REGISTERED_SOURCES = P1_SOURCES | {SourceType.OFFER_CDR_INDEX, SourceType.OFFER_MANUAL, SourceType.GAS_BILL_RECORD}
+REGISTERED_SOURCES = P1_SOURCES | {
+    SourceType.OFFER_CDR_INDEX,
+    SourceType.OFFER_MANUAL,
+    SourceType.GAS_BILL_RECORD,
+    SourceType.PV_PVGIS,
+}
 
 
-def test_the_seven_p1_two_p4_and_one_p5_parsers_are_registered() -> None:
+def test_the_seven_p1_two_p4_one_p5_and_one_p12_parsers_are_registered() -> None:
     assert PARSERS == ALL
     assert {parser.source for parser in PARSERS} == REGISTERED_SOURCES
 

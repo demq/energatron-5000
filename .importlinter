@@ -52,6 +52,7 @@ modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
     energatron.adapters.notify
     energatron.adapters.schedule
     energatron.adapters.setup
@@ -66,6 +67,7 @@ forbidden_modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
     energatron.adapters.notify
     energatron.adapters.schedule
     energatron.adapters.setup
@@ -83,6 +85,7 @@ forbidden_modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
 allow_indirect_imports = True
 
 [importlinter:contract:http-via-wiring]
@@ -95,6 +98,7 @@ forbidden_modules =
     energatron.adapters.vcs
     energatron.adapters.pipeline
     energatron.adapters.offers
+    energatron.adapters.pv
     energatron.adapters.notify
     energatron.adapters.schedule
     energatron.adapters.setup

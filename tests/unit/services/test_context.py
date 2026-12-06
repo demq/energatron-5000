@@ -169,6 +169,7 @@ def test_the_context_holds_every_port_and_the_region_and_offers_default_to_empty
         "clock",
         "offers",
         "progress",
+        "pv",
     ]
     assert dict(context.offers) == {}
     assert isinstance(context.progress, NullProgress)
@@ -215,7 +216,18 @@ def test_the_version_control_port_has_six_methods() -> None:
 def test_every_port_module_defines_only_protocols() -> None:
     import_all_modules()
     port_modules = sorted(name for name in dir(ports) if not name.startswith("_"))
-    assert port_modules == ["blobs", "catalog", "clock", "offers", "pipeline", "progress", "setup", "sources", "vcs"]
+    assert port_modules == [
+        "blobs",
+        "catalog",
+        "clock",
+        "offers",
+        "pipeline",
+        "progress",
+        "pv",
+        "setup",
+        "sources",
+        "vcs",
+    ]
     for module_name in port_modules:
         module = getattr(ports, module_name)
         own = [

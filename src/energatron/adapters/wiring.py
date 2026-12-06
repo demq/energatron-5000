@@ -34,6 +34,8 @@ from energatron.adapters.pipeline.fingerprint import (
 from energatron.adapters.pipeline.fingerprint import read_fingerprint as read_fingerprint  # for the CLI
 from energatron.adapters.pipeline.fingerprint import refresh_fingerprint as refresh_fingerprint  # for the CLI
 from energatron.adapters.pipeline.fingerprint import stage_code as _stage_code
+from energatron.adapters.pv.pvgis import DEFAULT_ROOT as PVGIS_ROOT
+from energatron.adapters.pv.pvgis import PvgisProvider
 from energatron.adapters.schedule.launchd import Launchd as Launchd  # for the CLI
 from energatron.adapters.setup.subprocesses import SubprocessSetup, tool_version
 from energatron.adapters.sources.pdf_text import pdf_pages as pdf_pages  # for the CLI (P9 spec §4.2)
@@ -99,6 +101,7 @@ def build_context(
         clock=clock,
         offers={"cdr": cdr_provider(clock)},
         progress=progress,
+        pv=pv_provider(),
     )
 
 
@@ -110,6 +113,15 @@ def cdr_provider(clock: Clock) -> CdrProvider:
     """The CDR provider, at `ENERGATRON_CDR_ROOT` when set, else the AER's host."""
     root = os.environ.get(CDR_ROOT_ENV) or DEFAULT_ROOT
     return CdrProvider(clock=clock, user_agent=f"energatron/{__version__}", root=root)
+
+
+PVGIS_ROOT_ENV: Final = "ENERGATRON_PVGIS_ROOT"
+"""Points the PVGIS provider at another root, such as a local test server (P12 spec §8)."""
+
+
+def pv_provider() -> PvgisProvider:
+    """The PVGIS provider, at `ENERGATRON_PVGIS_ROOT` when set, else the JRC's host."""
+    return PvgisProvider(user_agent=f"energatron/{__version__}", root=os.environ.get(PVGIS_ROOT_ENV) or PVGIS_ROOT)
 
 
 def load_region_profile(name: str) -> RegionProfile:

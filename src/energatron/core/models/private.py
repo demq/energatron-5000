@@ -10,9 +10,10 @@ from typing import Annotated, ClassVar, Literal
 
 from pydantic import AfterValidator, Field
 
+from energatron.core.canonical import JSONValue
 from energatron.core.ids import parse_offer_snapshot_id
 from energatron.core.models._common import FrozenModel
-from energatron.core.persisted import Persisted
+from energatron.core.persisted import Persisted, migration
 from energatron.core.privacy import nmi_checksum
 
 _NMI = re.compile(r"[A-Z0-9]{10}[0-9]?")
@@ -98,6 +99,14 @@ class CurrentPlans(FrozenModel):
     gas: OfferSnapshotId | None = Field(default=None, repr=False)  # optional until P5
 
 
+class Site(FrozenModel):
+    """`[site]` (v2, P12 spec §8): where the panels would be. Only `fetch-pv` reads it, and rounds both to 0.1° before
+    any request; the precise values are never written anywhere."""
+
+    latitude: Annotated[float, Field(ge=-90, le=90, allow_inf_nan=False)] = Field(repr=False)
+    longitude: Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)] = Field(repr=False)
+
+
 class PrivateConfig(Persisted):
     """`private/config.toml`. Only `salt` and `premises.nmi` are required.
 
@@ -105,11 +114,18 @@ class PrivateConfig(Persisted):
     """
 
     KIND: ClassVar[str] = "private_config"
-    SCHEMA_VERSION: ClassVar[int] = 1
+    SCHEMA_VERSION: ClassVar[int] = 2
     kind: Literal["private_config"] = "private_config"
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
 
     salt: Annotated[str, AfterValidator(_salt)] = Field(repr=False)
     premises: Premises = Field(repr=False)
     accounts: Accounts = Field(default_factory=Accounts, repr=False)
     current_plans: CurrentPlans = Field(default_factory=CurrentPlans, repr=False)
+    site: Site | None = Field(default=None, repr=False)  # v2 (P12 spec §8)
+
+
+@migration("private_config", from_version=1)
+def _private_config_v1_to_v2(doc: dict[str, JSONValue]) -> dict[str, JSONValue]:
+    """v2 adds the optional `[site]`; a v1 file has none, so only the version changes."""
+    return {**doc, "schema_version": 2}

@@ -158,11 +158,18 @@ def test_version_2_adds_the_skills_their_links_and_the_mcp_registration() -> Non
 def test_version_3_lets_land_recognise_a_bill() -> None:
     """Bill PDF spec §3: `land` recognises a bill from its text, so the skills name a source only after
     `E_AMBIGUOUS_SOURCE`, never as a step every bill needs."""
-    assert TEMPLATE_VERSION == 3
+    assert TEMPLATE_VERSION >= 3
     for name in ("monthly-check-in", "transcribe-gas-bill"):
         text = " ".join(by_path()[f".claude/skills/{name}/SKILL.md"].decode().split())
         assert "--source gas_bill --dry-run" not in text and "needs `source" not in text, name
         assert "E_AMBIGUOUS_SOURCE" in text, name
+
+
+def test_version_4_writes_private_config_v2_with_a_commented_site() -> None:
+    """P12 spec §8: the example is `private_config` v2, so `migrate` has nothing to rewrite in a new workspace."""
+    assert TEMPLATE_VERSION == 4
+    text = by_path()["config/private.example.toml"].decode()
+    assert "schema_version = 2" in text and "# [site]" in text
 
 
 def test_the_skills_name_no_agent_specific_tool() -> None:

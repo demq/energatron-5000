@@ -229,7 +229,10 @@ battery factor and the STC price (§9.2). A date before the first row → `E_INV
   `ServiceContext.pv` (default `None`, so other callers are unchanged).
 - `private_config` v2: optional `[site]` with `latitude` (−90..90) and `longitude` (−180..180), `repr=False`; the v1 → v2
   migration adds nothing (a missing section stays missing). The denylist gains nothing: the precise values are never
-  written anywhere.
+  written anywhere. As built in P12.2.3: `init` writes v2 and the workspace template is version 4 (its private example
+  is v2 with a commented `[site]`), so `migrate` has nothing to rewrite in a new workspace; `adapters.pv` joins every
+  import contract that lists `adapters.offers` (driven-independent, cli-via-wiring, mcp-via-cli, http-via-wiring);
+  `fetch-pv`'s defaults come from its options only until P12.2.4 adds the config model; PVGIS errors carry no URL.
 - `services/fetch_pv.py`, `energatron fetch-pv [--tilt] [--azimuth] [--loss] [--start-year] [--end-year] [--dry-run]
   --json`: options default from `config/der_whatif.local/whatif.yaml`'s `pv` block, else tilt 20, azimuth 180 in the
   southern hemisphere (0 in the northern), loss 14, the last ten years PVGIS holds (2014-2023 for v5.3). Steps: take the

@@ -70,6 +70,8 @@ def held_by_another_process(paths: WorkspacePaths) -> Iterator[None]:
         ("land", "synthetic.csv", "--dry-run"),
         ("fetch-offers",),
         ("fetch-offers", "--dry-run"),
+        ("fetch-pv",),
+        ("fetch-pv", "--dry-run"),
         ("landing", "clear", "--dry-run"),
         ("landing", "clear", "--yes"),
         ("watch",),

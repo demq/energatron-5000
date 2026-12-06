@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added (P12, solar and battery what-if)
+
+- `energatron fetch-pv`: lands a PVGIS hourly output series for the site (a new public source, `pv_pvgis`), with the
+  location rounded to 0.1° before the request. `private/config.toml` gains an optional `[site]` (latitude, longitude):
+  `private_config` v2, read with a migration from v1; workspace template version 4 writes v2.
+- Core pieces for the what-if: the PV profile, a rule-based battery dispatch simulator, feed-in credits, STC rebate
+  rules (`der_rules/au.yaml`) and the finance measures (IRR, NPV, paybacks).
+
 ### Fixed
 
 - The workspace's check-in and gas bill skills, and the MCP `land_file` description, no longer tell an agent that a bill

@@ -140,13 +140,13 @@ def private_document(values: PrivateValues, salt: str) -> dict[str, JSONValue]:
         premises["meter_serials"] = list(values.meter_serials)
     if values.postcode:
         premises["postcode"] = values.postcode
-    return {"kind": "private_config", "schema_version": 1, "salt": salt, "premises": premises}
+    return {"kind": "private_config", "schema_version": 2, "salt": salt, "premises": premises}
 
 
 def private_toml(values: PrivateValues, salt: str) -> str:
     """`private/config.toml` text for `values`, validated through `PrivateConfig` before it is returned."""
     PrivateConfig.from_document(private_document(values, salt))  # E_INVALID_INPUT names the field, never the value
-    lines = ['kind = "private_config"', "schema_version = 1", f'salt = "{salt}"', "", "[premises]"]
+    lines = ['kind = "private_config"', "schema_version = 2", f'salt = "{salt}"', "", "[premises]"]
     lines.append(f"nmi = {_toml_str(values.nmi)}")
     if values.meter_serials:
         lines.append("meter_serials = [" + ", ".join(_toml_str(item) for item in values.meter_serials) + "]")
