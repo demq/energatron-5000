@@ -33,6 +33,7 @@ from energatron.services import gas_bill as gas_bill_service
 from energatron.services import landing as landing_service
 from energatron.services import pipeline_sync, usage_summary
 from energatron.services import status as status_service
+from energatron.services import whatif as whatif_service
 from energatron.services.context import ServiceContext, ServiceResult
 from energatron.services.denylist import read_manual_denylist
 from energatron.services.diagnose import ToolInfo
@@ -139,6 +140,14 @@ def _datasets(context: ServiceContext, args: DatasetsArgs) -> ServiceResult:
 
 def _usage(context: ServiceContext, args: UsageArgs) -> ServiceResult:
     return usage_summary.usage(context, months=args.months)
+
+
+class WhatifArgs(Args):
+    scenario: str | None = None
+
+
+def _whatif(context: ServiceContext, args: WhatifArgs) -> ServiceResult:
+    return whatif_service.whatif(context, scenario=args.scenario)
 
 
 def _compare(context: ServiceContext, args: CompareArgs) -> ServiceResult:
@@ -309,6 +318,7 @@ PIPELINE_CHECK = ReadPath("pipeline/check", "pipeline", ("pipeline", "sync", "--
 SCHEDULE_STATUS = ReadPath("schedule/status", "schedule", ("schedule", "status"), NoArgs, _schedule_status)
 VERSION = ReadPath("version", "version", ("version",), NoArgs, _version, needs_workspace=False)
 GAS_BILL_CHECK = ReadPath("gas-bill/check", "gas-bill", ("gas-bill", "check"), GasBillCheckArgs, _gas_bill_check)
+WHATIF = ReadPath("whatif", "whatif", ("whatif",), WhatifArgs, _whatif)
 GAS_BILL_TEXT = ReadPath(
     "gas-bill/text", "gas-bill", ("gas-bill", "text"), GasBillTextArgs, _gas_bill_text, document=True
 )
@@ -329,5 +339,6 @@ READS: tuple[ReadPath, ...] = (
     VERSION,
     GAS_BILL_CHECK,
     GAS_BILL_TEXT,
+    WHATIF,
 )
-"""Every read path, in the P10 spec §3.2's order."""
+"""Every read path, in the P10 spec §3.2's order, then P12's `whatif` (P12 spec §10)."""

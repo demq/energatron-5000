@@ -48,6 +48,7 @@ def test_names_are_unique_and_in_the_spec_order() -> None:
     assert [path.name for path in reads.READS] == [
         "status", "datasets", "usage", "compare", "explain", "offers/diff", "landing", "backup/status", "diagnose",
         "fingerprint/check", "pipeline/check", "schedule/status", "version", "gas-bill/check", "gas-bill/text",
+        "whatif",
     ]  # fmt: skip
     assert [path.document for path in reads.READS].count(True) == 1 and reads.GAS_BILL_TEXT.document
 

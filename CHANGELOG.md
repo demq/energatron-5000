@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `pipeline sync`) priced over the reference year in every scenario, with STCs, net cost, IRR, NPV and paybacks, into
   `data/reports/der_whatif/` (`whatif.json`, `pv_profile.json` and a self-contained `index.html`). Without the file it
   writes an empty report. Run `energatron pipeline sync` after updating the tool.
+- `energatron whatif [--scenario ID]`: the what-if report as one line per scenario and candidate (`whatif_result`); also
+  served by the local JSON API at `/api/v1/whatif`.
 
 ### Fixed
 

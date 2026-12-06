@@ -45,6 +45,7 @@ from energatron.adapters.cli.commands import (
     verify,
     version,
     watch,
+    whatif,
 )
 from energatron.adapters.cli.output import (
     CommandOutput,
@@ -94,6 +95,7 @@ app.command("datasets")(datasets.datasets)
 app.command("usage")(usage.usage)
 app.command("compare")(compare.compare)
 app.command("explain")(explain.explain)
+app.command("whatif")(whatif.whatif)
 app.command("mcp")(mcp.mcp)
 app.command("serve")(serve.serve)
 app.command("watch")(watch.watch)

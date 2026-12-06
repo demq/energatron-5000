@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P12.2.4
-- Last commit: energatron-5000 `P12.2.4: add the der_whatif stage and its report`
-- Checks: pytest -q 4151 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P12.2.5
+- Last commit: energatron-5000 `P12.2.5: add energatron whatif and its read path`
+- Checks: pytest -q 4159 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P12.2.5; P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.3.1; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -650,7 +650,7 @@ the real location, candidates, push and backups.
   - Handover: P12 spec approved on the owner's instruction (self-review: feed-in separate from `Tariff`, location rounded
     to 0.1° before the request, STC zone an input); plan rev 20, D1 rev 13. Watch: STC figures are public data, re-check.
 
-#### P12.2 Build 🔄
+#### P12.2 Build ✅
 - ✅ **P12.2.1** PV profile and dispatch.
   - `core/der/{__init__,pv,dispatch}.py`, `core/models/der.py` (`System`, `PolicyFlags`, `PvProfile` v1),
     `engine.charge_index`; tests incl. the Hypothesis properties.
@@ -694,12 +694,15 @@ the real location, candidates, push and backups.
     `config/der_whatif.local/` from `pipeline sync`, two warnings, `fetch-pv` defaults from the `pv` block (4151 tests).
     Decision: money as `Decimal` dollars, not cents (spec updated). Watch: `tests/integration/_stage_inputs.py` has
     `land_pv` and `whatif_yaml` for later tests.
-- ⬜ **P12.2.5** `energatron whatif`.
+- ✅ **P12.2.5** `energatron whatif`.
   - `services/whatif.py` (`whatif_result` v1), the read path in `adapters/reads.py`, the command, README section.
   - Refs: the P12 spec §10; the P10 spec §3; the P9 spec §3.
   - Files: `src/energatron/services/whatif.py`, `src/energatron/adapters/{reads.py,cli/}`, `tests/`, `README.md`,
     `CHANGELOG.md`.
   - Done when: the standard checks pass; `energatron whatif --json` prints one envelope in a scratch demo workspace.
+  - Handover: `services/whatif.py` (`whatif_result` v1), `reads.WHATIF` (so `/api/v1/whatif`), `energatron whatif
+    [--scenario]`, README (4159 tests). Decision: no MCP tool or web page yet (spec §1). Watch: the scratch-demo run of
+    the command is done in P12.3.1, with the tool committed.
 
 #### P12.3 Acceptance ⬜
 - ⬜ **P12.3.1** P12 acceptance (agent part).
@@ -714,6 +717,7 @@ the real location, candidates, push and backups.
 
 ## Log (newest first)
 
+- 2026-12-06 · P12.2.5 · `energatron whatif [--scenario]` and `whatif_result` v1 over the stage's report, shared read path (HTTP API); README; 4159 tests · self-review · energatron-5000 `P12.2.5: add energatron whatif and its read path`
 - 2026-12-06 · P12.2.4 · `der_whatif` stage: candidates x scenarios simulated, priced with feed-in, STCs, finance; `whatif.json`, `pv_profile.json`, `index.html`; `config/der_whatif.local/` via `pipeline sync`; 4151 tests · self-review · energatron-5000 `P12.2.4: add the der_whatif stage and its report`
 - 2026-12-06 · P12.2.3 · `pv_pvgis` source, PVGIS provider, `private_config` v2 `[site]`, `energatron fetch-pv` (location rounded to 0.1°), template v4; ran against a local fake PVGIS in a scratch demo; 4123 tests · self-review · energatron-5000 `P12.2.3: add the PVGIS source and energatron fetch-pv`
 - 2026-12-06 · P12.2.2 · feed-in credits apart from `Tariff`, STC rules as package data (taper, date steps, deeming years), cash flows, NPV, IRR, paybacks; 4100 tests · self-review · energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`

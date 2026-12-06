@@ -35,6 +35,7 @@ CASES: dict[str, tuple[dict[str, str], list[str]]] = {
     "pipeline/check": ({}, []),
     "schedule/status": ({}, []),
     "version": ({}, []),
+    "whatif": ({"scenario": "base"}, ["--scenario", "base"]),
 }
 
 

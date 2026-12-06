@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "battery_kwh": 10.0,
+      "candidate": "both",
+      "full_at_peak_share": 0.5,
+      "irr": 0.05,
+      "net_cost": "10000.00",
+      "npv": -100.0,
+      "payback_years": 11.5,
+      "pv_kwp": 6.0,
+      "reason": null,
+      "saving_year1": "900.00",
+      "scenario": "base",
+      "status": "priced"
+    }
+  ],
+  "kind": "whatif_result",
+  "missing": [],
+  "scenarios": ["base"],
+  "schema_version": 1,
+  "status": "ok",
+  "tariff": "SYN-PLAN-A~20260101T000000Z~0123abcd",
+  "window_end": "2025-09-30",
+  "window_start": "2025-05-01"
+}

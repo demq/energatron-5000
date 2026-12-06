@@ -409,6 +409,16 @@ assumptions, each quote (panel kW, usable battery kWh, inverter kW, price and wh
 discount, install date) and scenarios such as a dearer system, flat energy prices or another plan. `energatron run`
 prices them with the `der_whatif` stage; the report is `data/reports/der_whatif/index.html`.
 
+```bash
+uv run energatron pipeline sync    # once after updating the tool: creates config/der_whatif.local/
+uv run energatron run
+uv run energatron whatif           # one line per scenario and candidate; --scenario <id> for one
+```
+
+Each line gives the net cost (after STCs), the first year's saving, IRR, NPV at your discount rate and the payback. The
+report adds monthly bills and "full at peak": a battery full at the start of the peak on most days is bigger than the
+evening load it can serve.
+
 ## Deciding and switching
 
 The recommendation says `switch` or `stay`, whether that holds under the sensitivity checks (`robust`), and a date to
