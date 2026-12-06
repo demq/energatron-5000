@@ -15,6 +15,7 @@ from energatron.services.stages import (
     catalog_index,
     cost_elec,
     cost_gas,
+    der_whatif,
     gas_bills,
     gas_profile,
     localise,
@@ -69,6 +70,7 @@ STAGES: Final[Mapping[str, StageSpec]] = _build(
         bundles.SPEC,
         recommend.SPEC,
         outcomes.SPEC,
+        der_whatif.SPEC,
     ]
 )
 """Every stage, in `dvc.yaml` order."""

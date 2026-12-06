@@ -77,6 +77,7 @@ def test_sync_writes_the_golden_dvc_yaml_and_dvc_repro_runs_catalog_index(
         "data/raw/.gitignore",
         "config/offer_rules.local/README.md",
         "config/bundle_rules.local/README.md",
+        "config/der_whatif.local/README.md",
         "data/runs.dvc",
         "data/decisions.dvc",
         "data/.gitignore",
@@ -121,6 +122,7 @@ def test_check_fails_on_an_unsynced_workspace_naming_the_drift(
         "catalogs",
         "config/offer_rules.local",
         "config/bundle_rules.local",
+        "config/der_whatif.local",
         "data/runs",
         "data/decisions",
     ]

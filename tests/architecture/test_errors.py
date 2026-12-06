@@ -81,6 +81,8 @@ EXPECTED_WARNINGS = frozenset(
         "W_RECHECK_DUE",
         "W_DRILL_DUE",
         "W_TEMPLATE_MODIFIED",
+        "W_DER_NO_PV",
+        "W_DER_PV_MISMATCH",
         "W_TOOL_UNPUBLISHED",
     }
 )

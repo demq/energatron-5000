@@ -96,6 +96,16 @@ def test_the_defaults_are_ten_years_to_2023(paths: WorkspacePaths) -> None:
     assert (call["start_year"], call["end_year"], call["tilt"], call["azimuth"]) == (2014, 2023, 30, 170)
 
 
+def test_the_whatif_pv_block_gives_the_defaults(paths: WorkspacePaths) -> None:
+    from tests.integration._stage_inputs import whatif_yaml
+
+    config = paths.root / "config" / "der_whatif.local" / "whatif.yaml"
+    text = whatif_yaml("SYN~20260101T000000Z~0123abcd").replace("feed_in:", "pv: {tilt: 30, azimuth: 10}\nfeed_in:")
+    config.write_text(text, encoding="utf-8")
+    result = fetch_pv(context(paths, FakePv(), config=private()), dry_run=True, loss_pct=9)
+    assert (result.tilt, result.azimuth, result.loss_pct) == (30, 10, 9)
+
+
 def test_a_dry_run_makes_no_request(paths: WorkspacePaths) -> None:
     provider = FakePv()
     result = fetch_pv(context(paths, provider, config=private()), dry_run=True)

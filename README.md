@@ -400,7 +400,14 @@ uv run energatron fetch-pv --tilt 20 --azimuth 180
 
 `fetch-pv` asks the EU's PVGIS service for a 1 kWp array's hourly output at the site, averaged over ten years of
 weather (2014-2023 by default), and lands the response. `--azimuth` is PVGIS's aspect: 0 faces south, 90 west, -90
-east, 180 north (the default south of the equator). Nothing it prints holds a coordinate.
+east, 180 north (the default south of the equator; a `pv` block in `whatif.yaml` sets the defaults). Nothing it
+prints holds a coordinate.
+
+Then describe the systems you're considering in `config/der_whatif.local/whatif.yaml` (`pipeline sync` creates the
+folder with a README that shows every field): the base plan, the feed-in rate, the STC price and zone, the finance
+assumptions, each quote (panel kW, usable battery kWh, inverter kW, price and whether it is before or after the STC
+discount, install date) and scenarios such as a dearer system, flat energy prices or another plan. `energatron run`
+prices them with the `der_whatif` stage; the report is `data/reports/der_whatif/index.html`.
 
 ## Deciding and switching
 

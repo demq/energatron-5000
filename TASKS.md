@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P12.2.3
-- Last commit: energatron-5000 `P12.2.3: add the PVGIS source and energatron fetch-pv`
-- Checks: pytest -q 4123 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P12.2.4
+- Last commit: energatron-5000 `P12.2.4: add the der_whatif stage and its report`
+- Checks: pytest -q 4151 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P12.2.4; P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.2.5; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -683,13 +683,17 @@ the real location, candidates, push and backups.
     `ServiceContext.pv`, `private_config` v2 `[site]`, `fetch-pv`, template v4, README section (4123 tests). Decision:
     `init` writes v2 so `migrate` stays a no-op. Watch: editing `private/config.toml` needs `energatron denylist` before
     the next commit; fetch-pv defaults come from options until P12.2.4.
-- ⬜ **P12.2.4** The `der_whatif` stage.
+- ✅ **P12.2.4** The `der_whatif` stage.
   - `core/der/whatif.py`, `der_whatif_config` v1, `der_whatif` v1, `services/stages/der_whatif.py`, registry, `pipeline
     sync` creating `config/der_whatif.local/`, the HTML report, the `dvc.yaml` golden.
   - Refs: the P12 spec §9; D1 §9.
   - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/services/stages/`,
     `src/energatron/services/pipeline_sync.py`, `tests/`, `CHANGELOG.md`.
   - Done when: the standard checks pass; the stage runs on a generated workspace and prices a candidate.
+  - Handover: `der_whatif` stage (registered last), `core/der/{whatif,report}.py`, `der_whatif_config`/`der_whatif` v1,
+    `config/der_whatif.local/` from `pipeline sync`, two warnings, `fetch-pv` defaults from the `pv` block (4151 tests).
+    Decision: money as `Decimal` dollars, not cents (spec updated). Watch: `tests/integration/_stage_inputs.py` has
+    `land_pv` and `whatif_yaml` for later tests.
 - ⬜ **P12.2.5** `energatron whatif`.
   - `services/whatif.py` (`whatif_result` v1), the read path in `adapters/reads.py`, the command, README section.
   - Refs: the P12 spec §10; the P10 spec §3; the P9 spec §3.
@@ -710,6 +714,7 @@ the real location, candidates, push and backups.
 
 ## Log (newest first)
 
+- 2026-12-06 · P12.2.4 · `der_whatif` stage: candidates x scenarios simulated, priced with feed-in, STCs, finance; `whatif.json`, `pv_profile.json`, `index.html`; `config/der_whatif.local/` via `pipeline sync`; 4151 tests · self-review · energatron-5000 `P12.2.4: add the der_whatif stage and its report`
 - 2026-12-06 · P12.2.3 · `pv_pvgis` source, PVGIS provider, `private_config` v2 `[site]`, `energatron fetch-pv` (location rounded to 0.1°), template v4; ran against a local fake PVGIS in a scratch demo; 4123 tests · self-review · energatron-5000 `P12.2.3: add the PVGIS source and energatron fetch-pv`
 - 2026-12-06 · P12.2.2 · feed-in credits apart from `Tariff`, STC rules as package data (taper, date steps, deeming years), cash flows, NPV, IRR, paybacks; 4100 tests · self-review · energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`
 - 2026-12-06 · P12.2.1 · PV profile from PVGIS, rule-based dispatch with DC-coupled solar charging, default policy from the tariff, `engine.charge_index`; 4057 tests · self-review · energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`

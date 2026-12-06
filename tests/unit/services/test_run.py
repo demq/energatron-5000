@@ -92,7 +92,13 @@ def paths(tmp_path: Path) -> WorkspacePaths:
     write(paths.root, "dvc.yaml", emit_dvc_yaml(STAGES))
     defaults = Params.defaults(TEST_REGION).model_dump(mode="json")
     write(paths.root, "params.yaml", yaml.safe_dump(defaults, sort_keys=False))
-    for folder in ("config/offer_rules.local", "config/bundle_rules.local", "data/runs", "data/decisions"):
+    for folder in (
+        "config/offer_rules.local",
+        "config/bundle_rules.local",
+        "config/der_whatif.local",
+        "data/runs",
+        "data/decisions",
+    ):
         write(paths.root, f"{folder}/README.md", "readme\n")
     catalog = JsonlCatalog(paths)
     for source in SourceType:

@@ -219,6 +219,7 @@ def empty_raw_zone(root: Path) -> None:
     (rules / "README.md").write_text("Local offer rules (none).\n", encoding="utf-8")
     for folder, text in (
         ("config/bundle_rules.local", "Local bundle rules (none).\n"),
+        ("config/der_whatif.local", "No what-if configured.\n"),
         ("data/runs", "Run manifests.\n"),
         ("data/decisions", "Decisions.\n"),
     ):  # the folders `pipeline sync` creates for P6 (P6 spec §3.4)

@@ -9,12 +9,15 @@ removed. A dry run makes no request and writes nothing.
 import json
 import logging
 import shutil
-from typing import Annotated, ClassVar, Final, Literal
+from typing import Annotated, ClassVar, Final, Literal, cast
 
+import yaml
 from pydantic import Field
 
+from energatron.core.canonical import JSONValue
 from energatron.core.errors import InternalError, InvalidInputError, PrivateConfigMissingError, UsageError
 from energatron.core.models._common import CommitSha, DatasetId
+from energatron.core.models.der import DerWhatifConfig, PvConfig
 from energatron.services import land as land_service
 from energatron.services import pipeline_sync
 from energatron.services.context import ServiceContext, ServiceResult
@@ -23,6 +26,7 @@ from energatron.services.files import atomic_write_bytes, make_dirs
 _log = logging.getLogger(__name__)
 
 RESPONSE_NAME: Final = "pvgis.json"
+WHATIF_CONFIG: Final = "config/der_whatif.local/whatif.yaml"
 FIRST_YEAR: Final = 2005  # PVGIS v5.3 (SARAH3) covers 2005-2023
 LAST_YEAR: Final = 2023
 DEFAULT_YEARS: Final = 10
@@ -84,9 +88,11 @@ def fetch_pv(
         raise UsageError(f"Years must lie in {FIRST_YEAR}-{LAST_YEAR}, start before end.", field="start_year")
     site = ctx.private.site
     latitude, longitude = rounded(site.latitude), rounded(site.longitude)
-    tilt = DEFAULT_TILT if tilt is None else tilt
-    azimuth = default_azimuth(latitude) if azimuth is None else azimuth
-    loss_pct = DEFAULT_LOSS if loss_pct is None else loss_pct
+    configured = _configured(ctx)
+    tilt = (configured.tilt if configured else DEFAULT_TILT) if tilt is None else tilt
+    if azimuth is None:
+        azimuth = configured.azimuth if configured and configured.azimuth is not None else default_azimuth(latitude)
+    loss_pct = (configured.loss_pct if configured else DEFAULT_LOSS) if loss_pct is None else loss_pct
     if not 0 <= tilt <= 90 or not -180 <= azimuth <= 180 or not 0 <= loss_pct < 100:
         raise UsageError("Tilt is 0-90, azimuth -180-180 and loss 0-99 percent.", field="tilt")
     if dry_run:
@@ -136,6 +142,21 @@ def fetch_pv(
         commit=landed.commit,
         warnings=landed.warnings,
     )
+
+
+def _configured(ctx: ServiceContext) -> PvConfig | None:
+    """`whatif.yaml`'s `pv` block, when the file exists (P12 spec §8); an invalid file → `E_INVALID_INPUT`."""
+    path = ctx.paths.root / WHATIF_CONFIG
+    if not path.is_file():
+        return None
+    try:
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except OSError, UnicodeDecodeError, yaml.YAMLError:
+        raise InvalidInputError("whatif.yaml can't be read as YAML.", file=WHATIF_CONFIG) from None
+    if not isinstance(document, dict):
+        raise InvalidInputError("whatif.yaml isn't a mapping.", file=WHATIF_CONFIG)
+    found = cast(dict[str, JSONValue], json.loads(json.dumps(document, default=str)))
+    return DerWhatifConfig.from_document(found).pv
 
 
 def _rows(body: bytes) -> int:

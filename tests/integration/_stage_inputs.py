@@ -17,6 +17,7 @@ from energatron.core.models.catalog import SourceType
 from energatron.services.stages.registry import STAGES
 from energatron.services.stages.runner import StageResult, prepare_stage, run_stage
 from tests.fixtures.gas_workspace import build_gas_zone
+from tests.fixtures.make_pvgis import pvgis_document
 from tests.fixtures.offer_workspace import build_offer_zone
 from tests.fixtures.params_text import params_v6_text
 from tests.fixtures.pipeline_workspace import build_raw_zone, empty_raw_zone
@@ -219,6 +220,54 @@ def _outcomes(root: Path) -> None:
     (root / "data" / "decisions" / "DEC-20250101-01.json").write_text(json.dumps(SYNTHETIC_DECISION), encoding="utf-8")
 
 
+def land_pv(root: Path, document: Mapping[str, object] | None = None) -> str:
+    """A generated PVGIS response landed in `data/raw/pv_pvgis` with its catalog record; returns its dataset ID."""
+    payload = json.dumps(document if document is not None else pvgis_document(start_year=2019, end_year=2019)).encode()
+    record = _record("pv_pvgis", payload)
+    ident = str(record["dataset_id"])
+    record.update(
+        stored_path=f"data/raw/pv_pvgis/2026/{ident}.json",
+        original_filename="pvgis.json",
+        coverage=None,
+        detector={"name": "pv_pvgis", "version": 1, "evidence": ["content"]},
+        extra={"tilt": 20.0, "azimuth": 180.0, "loss_pct": 14.0},
+    )
+    directory = root / "data" / "raw" / "pv_pvgis"
+    (directory / "2026").mkdir(parents=True, exist_ok=True)
+    (directory / "2026" / f"{ident}.json").write_bytes(payload)
+    with (directory / "_catalog.jsonl").open("ab") as catalog:
+        catalog.write(canonical_json(record) + b"\n")
+    return ident
+
+
+def whatif_yaml(tariff: str, *, extra: str = "") -> str:
+    """A `whatif.yaml` with two candidates (solar only; solar and a battery) and two scenarios; values made up."""
+    return f"""\
+kind: der_whatif_config
+schema_version: 1
+tariff: {tariff}
+feed_in: {{rate: 0.04}}
+rebates: {{stc_price: 38, zone: 3}}
+candidates:
+  - {{id: solar, pv_kwp: 6, battery_kwh: 0, inverter_kw: 5, price: 6000, price_basis: net, install_date: "2027-03-01"}}
+  - {{id: both, pv_kwp: 6, battery_kwh: 10, inverter_kw: 5, price: 14000, price_basis: gross,
+      install_date: "2027-03-01"}}
+scenarios:
+  - {{id: dear, price_multiplier: 1.5}}
+  - {{id: flat-prices, energy_inflation: 0}}
+{extra}"""
+
+
+def _der_whatif(root: Path) -> None:
+    """`cost_elec`'s inputs, a landed PVGIS response and a `whatif.yaml` naming the first priced tariff."""
+    _cost_elec(root)
+    land_pv(root)
+    tariffs = json.loads((root / "data" / "marts" / "offers" / "tariffs.json").read_text(encoding="utf-8"))
+    config = root / "config" / "der_whatif.local"
+    config.mkdir(parents=True, exist_ok=True)
+    (config / "whatif.yaml").write_text(whatif_yaml(tariffs["tariffs"][0]["offer_snapshot_id"]), encoding="utf-8")
+
+
 BUILDERS: Final[Mapping[str, Callable[[Path], None]]] = {
     "catalog_index": _catalog_index,
     "parse_nem12": _parse_nem12,
@@ -240,6 +289,7 @@ BUILDERS: Final[Mapping[str, Callable[[Path], None]]] = {
     "bundles": _bundles,
     "recommend": _recommend,
     "outcomes": _outcomes,
+    "der_whatif": _der_whatif,
 }
 
 

@@ -323,6 +323,8 @@ class WarningCode(StrEnum):
     W_RECHECK_DUE = "W_RECHECK_DUE"  # the recommendation's recheck date has come (P7 spec §3.3)
     W_DRILL_DUE = "W_DRILL_DUE"  # the quarterly restore drill is due (P7 spec §3.1)
     W_TEMPLATE_MODIFIED = "W_TEMPLATE_MODIFIED"  # upgrade left a template file the user edited (P8 spec §6)
+    W_DER_NO_PV = "W_DER_NO_PV"  # no PVGIS response is landed, so candidates with panels aren't priced (P12 §9.3)
+    W_DER_PV_MISMATCH = "W_DER_PV_MISMATCH"  # the landed PVGIS array differs from whatif.yaml's pv block (P12 §9.3)
     W_TOOL_UNPUBLISHED = "W_TOOL_UNPUBLISHED"  # the last run's tool commit isn't pushed (P7 spec §3.3, P7.4.2)
 
 

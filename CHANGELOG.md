@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   `private_config` v2, read with a migration from v1; workspace template version 4 writes v2.
 - Core pieces for the what-if: the PV profile, a rule-based battery dispatch simulator, feed-in credits, STC rebate
   rules (`der_rules/au.yaml`) and the finance measures (IRR, NPV, paybacks).
+- The `der_whatif` stage: candidate systems from `config/der_whatif.local/whatif.yaml` (created with a README by
+  `pipeline sync`) priced over the reference year in every scenario, with STCs, net cost, IRR, NPV and paybacks, into
+  `data/reports/der_whatif/` (`whatif.json`, `pv_profile.json` and a self-contained `index.html`). Without the file it
+  writes an empty report. Run `energatron pipeline sync` after updating the tool.
 
 ### Fixed
 

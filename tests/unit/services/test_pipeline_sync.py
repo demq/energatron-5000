@@ -32,9 +32,11 @@ from tests.unit.services.test_context import TEST_REGION, build
 GOLDEN = Path(__file__).resolve().parents[2] / "fixtures" / "golden" / "dvc.yaml"
 RULES_DIR = "config/offer_rules.local"
 BUNDLE_RULES_DIR = "config/bundle_rules.local"
+DER_DIR = "config/der_whatif.local"
 RECORD_DIRS = ["data/runs", "data/decisions"]
 NEW_DIRS_POINTERS = [
     f"{BUNDLE_RULES_DIR}/README.md",
+    f"{DER_DIR}/README.md",
     "data/runs.dvc",
     "data/decisions.dvc",
     "data/.gitignore",
@@ -262,6 +264,7 @@ def prepare_synced(ctx: ServiceContext, params: dict[str, Any] | str) -> None:
         write(ctx.paths.root, f"data/raw/{source.value}/_catalog.jsonl", "")
     write(ctx.paths.root, f"{RULES_DIR}/README.md", "the owner's own words\n")
     write(ctx.paths.root, f"{BUNDLE_RULES_DIR}/README.md", "the owner's own words\n")
+    write(ctx.paths.root, f"{DER_DIR}/README.md", "the owner's own words\n")
     for directory in RECORD_DIRS:
         write(ctx.paths.root, f"{directory}/README.md", "readme\n")
     write(ctx.paths.root, "params.yaml", params if isinstance(params, str) else dump(params))
@@ -487,7 +490,7 @@ def test_the_gitignore_is_listed_only_when_it_changed(ctx: ServiceContext) -> No
 
 def test_check_lists_every_kind_of_drift_in_order(ctx: ServiceContext) -> None:
     before = snapshot(ctx.paths.root)
-    assert drift_of(ctx) == ["dvc.yaml", "params.yaml", "catalogs", RULES_DIR, BUNDLE_RULES_DIR, *RECORD_DIRS]
+    assert drift_of(ctx) == ["dvc.yaml", "params.yaml", "catalogs", RULES_DIR, BUNDLE_RULES_DIR, DER_DIR, *RECORD_DIRS]
     assert snapshot(ctx.paths.root) == before
 
 
@@ -619,10 +622,10 @@ def test_missing_bundle_rules_and_record_directories_are_drift_and_are_created(
     ctx: ServiceContext, vcs: TrackingVcs
 ) -> None:
     prepare_synced(ctx, DEFAULTS)
-    for directory in (BUNDLE_RULES_DIR, *RECORD_DIRS):
+    for directory in (BUNDLE_RULES_DIR, DER_DIR, *RECORD_DIRS):
         (ctx.paths.root / directory / "README.md").unlink()
         (ctx.paths.root / directory).rmdir()
-    assert drift_of(ctx) == [BUNDLE_RULES_DIR, *RECORD_DIRS]
+    assert drift_of(ctx) == [BUNDLE_RULES_DIR, DER_DIR, *RECORD_DIRS]
     result = synced(ctx)
     assert vcs.tracked == [RECORD_DIRS]
     assert result.pointer_files == NEW_DIRS_POINTERS
@@ -632,4 +635,4 @@ def test_missing_bundle_rules_and_record_directories_are_drift_and_are_created(
 def test_a_dry_run_creates_no_record_directory(ctx: ServiceContext, vcs: TrackingVcs) -> None:
     pipeline_sync.sync(ctx, dry_run=True)
     assert vcs.tracked == []
-    assert not any((ctx.paths.root / directory).exists() for directory in (BUNDLE_RULES_DIR, *RECORD_DIRS))
+    assert not any((ctx.paths.root / directory).exists() for directory in (BUNDLE_RULES_DIR, DER_DIR, *RECORD_DIRS))

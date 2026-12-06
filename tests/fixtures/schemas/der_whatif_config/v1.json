@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "battery_kwh": 0,
+      "id": "solar",
+      "install_date": "2027-03-01",
+      "inverter_kw": 5,
+      "price": 6000,
+      "price_basis": "net",
+      "pv_kwp": 6
+    },
+    {
+      "battery_kwh": 10,
+      "id": "both",
+      "install_date": "2027-03-01",
+      "inverter_kw": 5,
+      "price": 14000,
+      "price_basis": "gross",
+      "pv_kwp": 6
+    }
+  ],
+  "feed_in": {
+    "rate": 0.04
+  },
+  "kind": "der_whatif_config",
+  "rebates": {
+    "stc_price": 38,
+    "zone": 3
+  },
+  "scenarios": [
+    {
+      "id": "dear",
+      "price_multiplier": 1.5
+    },
+    {
+      "energy_inflation": 0,
+      "id": "flat-prices"
+    }
+  ],
+  "schema_version": 1,
+  "tariff": "SYN-PLAN-A~20260101T000000Z~0123abcd"
+}

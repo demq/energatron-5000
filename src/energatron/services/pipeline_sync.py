@@ -13,7 +13,7 @@
 - Every source without a catalog gets an empty one, and the directories created are tracked (`dvc add`).
 - The local offer-rules directory `config/offer_rules.local/` (a `normalise_offers` dependency, P4 spec §6) is created
   with a `README.md` when it is missing. It is git-tracked config, never DVC. So is `config/bundle_rules.local/` (a
-  `bundles` dependency, P6 spec §3.4).
+  `bundles` dependency, P6 spec §3.4), and `config/der_whatif.local/` (a `der_whatif` dependency, P12 spec §9.1).
 - `data/runs/` and `data/decisions/` (the run manifests and decisions, P6 spec §3.4) are created with a `README.md`
   when missing and tracked with `dvc add`; the readme keeps each directory non-empty.
 - Nothing is committed: the result lists the pointer files to commit.
@@ -93,6 +93,39 @@ cites: []                   # offer snapshot IDs the rule was read from
 
 Offer details are public; never put an identifier or a figure about this household here.
 """
+DER_DIR: Final = "config/der_whatif.local"
+DER_README: Final = f"{DER_DIR}/README.md"
+_DER_README_TEXT: Final = """\
+# Solar and battery what-if
+
+Write `whatif.yaml` here to price candidate solar and battery systems against this household's reference year (the
+`der_whatif` stage; README "Solar and battery what-if"). Without it the stage writes an empty report. Numbers below
+are placeholders: put your plan, quotes and assumptions in.
+
+```yaml
+kind: der_whatif_config
+schema_version: 1
+tariff: <offer snapshot ID>          # the base plan, from a recommendation's plans
+feed_in: {rate: 0.05}                # $/kWh, or {clock: LOCAL, rates: [{label, windows: ["HH:MM-HH:MM"], unit_price}]}
+pv: {tilt: 20, loss_pct: 14}         # what fetch-pv asked PVGIS for (azimuth defaults to facing the equator)
+policy: {grid_charge: tariff, hold: tariff, reserve_pct: 0}   # or none, or ["HH:MM-HH:MM", ...]
+rebates: {stc_price: 38, zone: 3}    # STC price in $ and the STC zone (1-4) of the postcode
+finance: {discount_rate: 0.06, energy_inflation: 0.03, horizon_years: 25}
+candidates:
+  - id: quote-a
+    pv_kwp: 6.6
+    battery_kwh: 10
+    inverter_kw: 5
+    price: 12000                     # $, GST-inclusive
+    price_basis: net                 # net: after the STC discount, as installers quote; gross: before it
+    install_date: "2027-03-01"
+scenarios:
+  - {id: high-price, price_multiplier: 1.2}
+  - {id: flat-prices, energy_inflation: 0}
+```
+
+Quotes are personal: this folder is git-tracked in the workspace only.
+"""
 RUNS_DIR: Final = "data/runs"
 DECISIONS_DIR: Final = "data/decisions"
 _RECORD_READMES: Final = {
@@ -139,6 +172,7 @@ class _Plan:
     missing: list[SourceType]
     rules_dir_missing: bool
     bundle_rules_dir_missing: bool
+    der_dir_missing: bool
     records_missing: list[str]  # of RUNS_DIR, DECISIONS_DIR
 
 
@@ -156,6 +190,7 @@ def check(ctx: ServiceContext) -> None:
             ("catalogs", bool(plan.missing)),
             (RULES_DIR, plan.rules_dir_missing),
             (BUNDLE_RULES_DIR, plan.bundle_rules_dir_missing),
+            (DER_DIR, plan.der_dir_missing),
             *((directory, True) for directory in plan.records_missing),
         )
         if drifted
@@ -197,6 +232,10 @@ def sync(ctx: ServiceContext, *, dry_run: bool = False) -> PipelineSyncResult:
             _make_dir(root / BUNDLE_RULES_DIR)
             _write(root / BUNDLE_RULES_README, _BUNDLE_RULES_README_TEXT, BUNDLE_RULES_README)
             pointers.append(BUNDLE_RULES_README)
+        if plan.der_dir_missing:
+            _make_dir(root / DER_DIR)
+            _write(root / DER_README, _DER_README_TEXT, DER_README)
+            pointers.append(DER_README)
         if plan.records_missing:
             for directory in plan.records_missing:
                 _make_dir(root / directory)
@@ -239,6 +278,7 @@ def _plan(ctx: ServiceContext) -> _Plan:
         missing=ctx.catalog.missing_sources(),
         rules_dir_missing=not (root / RULES_DIR).is_dir(),
         bundle_rules_dir_missing=not (root / BUNDLE_RULES_DIR).is_dir(),
+        der_dir_missing=not (root / DER_DIR).is_dir(),
         records_missing=[directory for directory in (RUNS_DIR, DECISIONS_DIR) if not (root / directory).is_dir()],
     )
 

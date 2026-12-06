@@ -306,13 +306,17 @@ the report shows which was used and the STCs either way.
 
 ### 9.4 `der_whatif` v1
 
-`{status: ok|no_config, window_start, window_end, tariff, pv: {dataset_id, tilt, azimuth, loss_pct, start_year,
-end_year} | null, rules_checked, results: [{scenario, candidate, status: priced|unpriced, reason | null, system: {...},
+`{status: ok|no_config, window_start, window_end, tariff, scenarios: [ids], pv: {dataset_id, tilt, azimuth, loss_pct,
+start_year, end_year} | null, rules_checked, results: [{scenario, candidate, status: priced|unpriced, reason | null, system: {...},
 annual: {baseline, solar_only, full, saving_solar, saving_battery, saving_total} (cents), monthly: [{month, baseline,
 full, import_kwh, export_kwh, pv_kwh, pv_to_battery_kwh, grid_to_battery_kwh, discharge_kwh, full_at_peak_share}],
 battery: {cycles, full_at_peak_share}, rebates: {battery_stcs, solar_stcs, stc_price, value, price_basis, gross, net},
 finance: {irr, npv, payback_years, discounted_payback_years, discount_rate, flows}}], checks}`, sorted by scenario order
-then candidate order. Workspace data: never in the tool repo.
+then candidate order. Workspace data: never in the tool repo. As built in P12.2.4: money fields are `Decimal` dollars
+to the cent (as the engine's bills), not integer cents; finance figures are floats rounded to cents; the result lists
+its scenario ids; `system` is the simulated `System`. The stage is registered last (after `outcomes`), and the inputs
+drop `pv_catalog`: `pv` is the raw directory, whose `_catalog.jsonl` is read with it (`raw_zone`, as the gas stages
+do). `fetch-pv` takes its defaults from `whatif.yaml`'s `pv` block when the file exists.
 
 ### 9.5 The report
 

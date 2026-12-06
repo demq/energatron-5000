@@ -256,3 +256,17 @@ stages:
       - stages.outcomes.stage_sha256
     outs:
     - data/reports/outcomes
+  der_whatif:
+    cmd: energatron stage der_whatif
+    deps:
+    - data/marts/offers
+    - data/interim/elec_interval_local
+    - data/marts/usage_profile
+    - data/raw/pv_pvgis
+    - config/der_whatif.local
+    params:
+    - pricing
+    - .energatron/code_fingerprint.json:
+      - stages.der_whatif.stage_sha256
+    outs:
+    - data/reports/der_whatif

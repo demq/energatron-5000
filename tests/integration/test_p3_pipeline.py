@@ -39,8 +39,8 @@ BIN = Path(sys.executable).parent
 ALL_STAGES = list(STAGES)
 WINTER = [datetime(2025, month, 1) for month in range(5, 11)]
 DOWNSTREAM = ["usage_profile", "usage_report"]
-P6_AFTER_PROFILE = [name for name in ("sensitivity", "bundles", "recommend") if name in STAGES]
-"""The P6 stages that read the usage profile, directly or through `cost_elec`."""
+P6_AFTER_PROFILE = [name for name in ("sensitivity", "bundles", "recommend", "der_whatif") if name in STAGES]
+"""The P6 stages (and P12's `der_whatif`) that read the usage profile, directly or through `cost_elec`."""
 PROFILE = Path("data") / "marts" / "usage_profile"
 REPORT = Path("data") / "reports" / "usage"
 FINGERPRINT = Path(".energatron") / "code_fingerprint.json"
