@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P12.2.1
-- Last commit: energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`
-- Checks: pytest -q 4057 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P12.2.2
+- Last commit: energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`
+- Checks: pytest -q 4100 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P12.2.2; P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.2.3; P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -661,12 +661,15 @@ the real location, candidates, push and backups.
   - Handover: `core/der/{pv,dispatch}.py`, `System`, `PvProfile` v1, `engine.charge_index`, `make_pvgis` (4057 tests).
     Decision: policy allowance and `pv_first` per interval; full-at-peak per hold run (spec updated). Watch: pandas gives
     `datetime64[us]`; convert to ns before `int64`.
-- ⬜ **P12.2.2** Feed-in, rebates, finance.
+- ✅ **P12.2.2** Feed-in, rebates, finance.
   - `core/der/{feed_in,rebates,finance}.py`, `der_rules/au.yaml` (`stc_rules` v1), `Line` gains `feed_in`.
   - Refs: the P12 spec §5, §6, §7.
   - Files: `src/energatron/core/der/`, `src/energatron/core/models/der.py`, `src/energatron/core/engine.py`,
     `src/energatron/der_rules/`, `pyproject.toml` (package data, if needed), `tests/unit/core/der/`.
   - Done when: the standard checks pass; the taper, date-step, IRR and NPV tests pass.
+  - Handover: `core/der/{feed_in,rebates,finance}.py`, `der_rules/au.yaml` (`stc_rules` v1, `StcRules` in `rebates.py`),
+    `Line` gains `feed_in` (4100 tests). Decision: STCs in `Decimal` so whole products aren't floored short. Watch: the
+    2025 factor row and the 2027-2030 steps come from secondary sources; the owner should check them.
 - ⬜ **P12.2.3** PVGIS source and `energatron fetch-pv`.
   - `SourceType.PV_PVGIS` (public), parser, `ports/pv.py`, `adapters/pv/pvgis.py`, `ServiceContext.pv`, `private_config`
     v2 (`[site]`), `services/fetch_pv.py`, the command, `.importlinter`, `sa.yaml` parsers, CHANGELOG.
@@ -703,6 +706,7 @@ the real location, candidates, push and backups.
 
 ## Log (newest first)
 
+- 2026-12-06 · P12.2.2 · feed-in credits apart from `Tariff`, STC rules as package data (taper, date steps, deeming years), cash flows, NPV, IRR, paybacks; 4100 tests · self-review · energatron-5000 `P12.2.2: add feed-in credits, STC rebates and the finance measures`
 - 2026-12-06 · P12.2.1 · PV profile from PVGIS, rule-based dispatch with DC-coupled solar charging, default policy from the tariff, `engine.charge_index`; 4057 tests · self-review · energatron-5000 `P12.2.1: add the PV profile and the battery dispatch simulator`
 - 2026-12-06 · P12.1.1 · P12 spec approved from the solar and battery brief; plan rev 20, D1 rev 13 · self-review · energatron-5000 `P12.1.1: approve the P12 solar and battery what-if spec and apply plan rev 20 and D1 rev 13`
 - 2026-11-22 · ad hoc · GitHub Pages search setup: README links to the repo and names Australian electricity and gas and NEM12 in its intro; `_config.yml` (Primer theme, title, description, `jekyll-seo-tag`, `jekyll-sitemap`). Pages still publishes every Markdown file, so the sitemap lists TASKS.md and agent_docs too · energatron-5000 `Prepare the Pages site for Google: repo link, search wording, sitemap`

@@ -46,12 +46,22 @@ from energatron.core.tariff import (
 )
 
 type Scenario = Literal["conditions_met", "conditions_not_met", "backtest"]
-type Line = Literal["supply", "usage", "demand", "discount", "gst", "fee"]
+type Line = Literal[
+    "supply", "usage", "demand", "discount", "gst", "fee", "feed_in"
+]  # feed_in: P12 spec §5, never emitted here
 type PeriodBy = Literal["local_date", "meter_date"]
 
 CENT: Final = Decimal("0.01")
 QUANTITY_PLACES: Final = 6
-LINE_ORDER: Final[dict[str, int]] = {"supply": 0, "usage": 1, "demand": 2, "discount": 3, "gst": 4, "fee": 5}
+LINE_ORDER: Final[dict[str, int]] = {
+    "supply": 0,
+    "usage": 1,
+    "demand": 2,
+    "discount": 3,
+    "gst": 4,
+    "fee": 5,
+    "feed_in": 6,
+}
 WEEK_MINUTES: Final = len(DAYS) * MINUTES_PER_DAY
 _AEST_NS: Final = 10 * 3600 * 10**9
 _MINUTE_NS: Final = 60 * 10**9

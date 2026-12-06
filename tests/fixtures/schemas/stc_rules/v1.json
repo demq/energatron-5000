@@ -1,0 +1,130 @@
+{
+  "kind": "stc_rules",
+  "schema_version": 1,
+  "sources": [
+    "https://www.dcceew.gov.au/energy/programs/cheaper-home-batteries",
+    "https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-technology-certificates/calculate-small-scale-technology-certificate-entitlements"
+  ],
+  "checked": "2026-12-06",
+  "battery": {
+    "min_kwh": "5",
+    "max_kwh": "100",
+    "factors": [
+      {
+        "from": "2025-07-01",
+        "factor": "9.3",
+        "tapered": false
+      },
+      {
+        "from": "2026-01-01",
+        "factor": "8.4",
+        "tapered": false
+      },
+      {
+        "from": "2026-05-01",
+        "factor": "6.8",
+        "tapered": true
+      },
+      {
+        "from": "2027-01-01",
+        "factor": "5.7",
+        "tapered": true
+      },
+      {
+        "from": "2027-07-01",
+        "factor": "5.2",
+        "tapered": true
+      },
+      {
+        "from": "2028-01-01",
+        "factor": "4.6",
+        "tapered": true
+      },
+      {
+        "from": "2028-07-01",
+        "factor": "4.1",
+        "tapered": true
+      },
+      {
+        "from": "2029-01-01",
+        "factor": "3.6",
+        "tapered": true
+      },
+      {
+        "from": "2029-07-01",
+        "factor": "3.1",
+        "tapered": true
+      },
+      {
+        "from": "2030-01-01",
+        "factor": "2.6",
+        "tapered": true
+      },
+      {
+        "from": "2030-07-01",
+        "factor": "2.1",
+        "tapered": true
+      },
+      {
+        "from": "2031-01-01",
+        "factor": "0",
+        "tapered": true
+      }
+    ],
+    "taper": [
+      {
+        "up_to_kwh": "14",
+        "share": "1.0"
+      },
+      {
+        "up_to_kwh": "28",
+        "share": "0.6"
+      },
+      {
+        "up_to_kwh": "50",
+        "share": "0.15"
+      }
+    ],
+    "untapered_cap_kwh": "50",
+    "requires_solar": true
+  },
+  "solar": {
+    "max_kw": "100",
+    "zone_ratings": {
+      "1": "1.622",
+      "2": "1.536",
+      "3": "1.382",
+      "4": "1.185"
+    },
+    "deeming_years": [
+      {
+        "year": 2025,
+        "years": 6
+      },
+      {
+        "year": 2026,
+        "years": 5
+      },
+      {
+        "year": 2027,
+        "years": 4
+      },
+      {
+        "year": 2028,
+        "years": 3
+      },
+      {
+        "year": 2029,
+        "years": 2
+      },
+      {
+        "year": 2030,
+        "years": 1
+      },
+      {
+        "year": 2031,
+        "years": 0
+      }
+    ]
+  }
+}
