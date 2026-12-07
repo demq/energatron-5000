@@ -18,6 +18,7 @@ from types import FrameType
 from typing import ClassVar, Final, Literal
 
 import uvicorn
+from fastapi import FastAPI
 
 from energatron.adapters.http.app import create_app
 from energatron.adapters.http.security import LOOPBACK, Access
@@ -102,7 +103,11 @@ def run(
     stop: threading.Event | None = None,
 ) -> None:  # fmt: skip
     """Serve the app on `sock` until SIGINT or SIGTERM; at once if `stop` is already set."""
-    app = create_app(paths, access=access, allow_documents=allow_documents)
+    run_app(create_app(paths, access=access, allow_documents=allow_documents), sock, verbose=verbose, stop=stop)
+
+
+def run_app(app: FastAPI, sock: socket.socket, *, verbose: bool, stop: threading.Event | None = None) -> None:
+    """Serve any app on `sock` the same way (`serve`, and `whatif-serve`, P13 spec §6)."""
     ours = logging.getLogger("energatron")
     for name in ("uvicorn", "uvicorn.error"):
         logger = logging.getLogger(name)

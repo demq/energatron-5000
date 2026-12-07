@@ -14,7 +14,7 @@ from energatron.core.errors import UsageError
 NOT_READ = frozenset({
     "init", "demo", "upgrade", "migrate", "denylist", "backup", "fingerprint", "stage", "pipeline sync", "verify",
     "land", "fetch-offers", "fetch-pv", "gas-bill new", "gas-bill write", "run", "decide", "landing clear", "mcp",
-    "serve", "watch", "schedule install", "schedule remove",
+    "serve", "whatif-serve", "watch", "schedule install", "schedule remove",
 })  # fmt: skip
 
 

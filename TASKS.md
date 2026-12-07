@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P13.2.2
-- Last commit: energatron-5000 `P13.2.2: add the live what-if service and the whatif-try and whatif-charge commands`
-- Checks: pytest -q 4199 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P13.2.3
+- Last commit: energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`
+- Checks: pytest -q 4211 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P13.2.3 (P13 runs under `/phase`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P13.3.1 (P13 runs under `/phase`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -754,13 +754,14 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
   - Done when: the standard checks pass; `trial` matches the stage for a stage candidate; both commands print one
     envelope on the generated workspace.
   - Handover: `services/whatif_live.py` (`Household.load` once; `trial`, `sweep`, `charge`, `house`; `try_system`, `charge_of`), kinds `whatif_trial`/`whatif_sweep`/`whatif_charge`/`whatif_house` v1, `whatif-try`, `whatif-charge` (read paths, so `/api/v1/whatif-try|charge`), `whatif.policy_for` made public, README, CHANGELOG (4199 tests). Decision: hyphenated options (`--pv-kwp`); the read-path test accepts them. Watch: a trial matches the stage's base result for the same candidate; the house view's plan shares are per season, of the year.
-- ⬜ **P13.2.3** `energatron whatif-serve`.
+- ✅ **P13.2.3** `energatron whatif-serve`.
   - `adapters/http/whatif_app.py`, `security.middleware` and `server.run` generalised, the static page, the command,
     package data, README, CHANGELOG.
   - Refs: the P13 spec §6, §7; the P10 spec §5.4, §7.
   - Files: `src/energatron/adapters/http/`, `src/energatron/adapters/cli/`, `pyproject.toml` (package data, if needed),
     `tests/`, `README.md`, `CHANGELOG.md`.
   - Done when: the standard checks pass; the §7 security cases pass; the page loads and recalculates in a scratch demo.
+  - Handover: `energatron whatif-serve` (port 8766; `adapters/http/whatif_app.py`, `static/whatif/{index.html,whatif.js,whatif.css}`), `security.middleware(access, post_paths=, policy=)` and `server.run_app` generalised (`serve` unchanged), README section and tile, CHANGELOG (4211 tests). Decision: the page builds a one-candidate `der_whatif_config` and the API answers the CLI envelope (`command: whatif-serve`). Watch: the app reads the workspace once; restart after a run.
 
 #### P13.3 Acceptance ⬜
 - ⬜ **P13.3.1** P13 acceptance (agent part).
@@ -775,6 +776,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
 
 ## Log (newest first)
 
+- 2026-12-07 · P13.2.3 · `energatron whatif-serve`: a separate local server with the interactive page (Results, Solar charge, Your house, How it's worked out), strict CSP, compute-only POSTs; README; 4211 tests · self-review · energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`
 - 2026-12-07 · P13.2.2 · `Household` loaded once; `trial`, `sweep`, `charge`, `house`; `whatif-try` and `whatif-charge` read commands and API routes; README; 4199 tests · self-review · energatron-5000 `P13.2.2: add the live what-if service and the whatif-try and whatif-charge commands`
 - 2026-12-07 · P13.2.1 · solar-only most-charge bound, solar-only dispatch summary, warranty view and household helpers in `core/der/explore.py`; 4174 tests · self-review · energatron-5000 `P13.2.1: add the explore core for the interactive what-if`
 - 2026-12-07 · P13.1.1 · P13 spec approved from the interactive what-if brief (a separate `whatif-serve`; `serve` unchanged); plan rev 21, D1 rev 14 · self-review · energatron-5000 `P13.1.1: approve the P13 interactive what-if spec and apply plan rev 21 and D1 rev 14`

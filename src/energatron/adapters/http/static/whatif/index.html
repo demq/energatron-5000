@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar + battery what-if</title>
+<link rel="stylesheet" href="/static/whatif.css">
+<script src="/static/whatif.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Solar + battery what-if</h1>
+  <span class="sub" id="subtitle">Loading your workspace…</span>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections" id="tabs">
+  <button type="button" role="tab" data-tab="results" aria-selected="true">Results</button>
+  <button type="button" role="tab" data-tab="charge" aria-selected="false">Solar charge</button>
+  <button type="button" role="tab" data-tab="house" aria-selected="false">Your house</button>
+  <button type="button" role="tab" data-tab="method" aria-selected="false">How it's worked out</button>
+</nav>
+<div class="layout">
+  <aside class="inputs" id="inputs" aria-label="Inputs"></aside>
+  <main>
+    <div class="banner" id="banner" role="alert"></div>
+    <div class="tab" id="tab-results" role="tabpanel" data-tab="results">
+      <section id="results" class="tiles" aria-live="polite"></section>
+      <div class="card">
+        <div class="row-head">
+          <div><h2>Cash position over time</h2>
+            <p class="caption" id="cash-caption">Running total of savings less the cost. Above zero means the system has paid for itself.</p></div>
+          <span class="busy" id="busy"></span>
+        </div>
+        <div class="legend" id="cash-legend"></div>
+        <div class="chart" id="cash-chart"></div>
+        <details class="table-view"><summary>Year-by-year table</summary><div id="year-table"></div></details>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h2>Monthly bill</h2>
+          <p class="caption">Each month of your reference year, on the chosen plan, incl. GST and the feed-in credit.</p>
+          <div class="legend"><span><i class="key box k1"></i>Now</span><span><i class="key box k3"></i>With the system</span></div>
+          <div class="chart" id="month-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Energy over the year</h2>
+          <p class="caption">Where the year's electricity comes from and goes, with this system.</p>
+          <div id="energy-table"></div>
+        </div>
+      </div>
+        <div class="card">
+          <h2>Rebates and cost</h2>
+          <p class="caption" id="rebate-caption">Federal STCs for the install date (Cheaper Home Batteries + small-scale solar).</p>
+          <div id="cost-table"></div>
+        </div>
+
+      <div class="card">
+        <div class="row-head">
+          <div><h2>Size check</h2>
+            <p class="caption">Year-1 saving as one size changes and everything else stays as entered. A flattening curve means extra size buys little.</p></div>
+          <button type="button" id="sweep-btn">Run size check (≈4 s)</button>
+        </div>
+        <div class="two" id="sweep" hidden>
+          <div><h3 class="sub">Battery size (kWh) vs. year-1 saving</h3><div class="chart" id="sweep-battery"></div></div>
+          <div><h3 class="sub">Panel size (kW) vs. year-1 saving</h3><div class="chart" id="sweep-solar"></div></div>
+        </div>
+        <p class="caption" id="sweep-note"></p>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-charge" role="tabpanel" data-tab="charge" hidden>
+      <div class="card">
+        <div class="row-head">
+          <div><h2>Most the battery could charge from solar</h2>
+            <p class="caption" id="max-caption">On an average day of each month, if the battery started the day empty and no grid power went into it.</p></div>
+          <span class="busy" id="max-busy"></span>
+        </div>
+        <div class="controls">
+          <label>Panel sizes <input type="text" id="max-sizes" inputmode="decimal" aria-describedby="max-sizes-hint" placeholder="5, 6.6, 10, 13.3"> kW</label>
+          <span class="muted" id="max-sizes-hint">up to five, comma-separated</span>
+          <div class="seg" id="max-mode" role="group" aria-label="What charges the battery">
+            <button type="button" data-v="surplus" aria-pressed="true">Solar left after the house</button>
+            <button type="button" data-v="all" aria-pressed="false">All the panels' output</button>
+          </div>
+          <label><input type="checkbox" id="max-uncapped"> Ignore the battery size</label>
+        </div>
+        <div class="legend" id="max-legend"></div>
+        <div class="chart" id="max-chart"></div>
+        <p class="caption" id="max-note"></p>
+        <details class="table-view"><summary>Month-by-month table</summary><div id="max-table"></div></details>
+      </div>
+
+      <div class="card" id="charge-card">
+        <div class="row-head">
+          <div><h2>How your battery would actually run on solar alone</h2>
+            <p class="caption" id="charge-caption">The full simulation for the system on the left, with grid charging switched off: the battery also empties into the evening, so it rarely starts a day empty.</p></div>
+        </div>
+        <div id="charge-body">
+          <div class="legend"><span><i class="key box k1"></i>Charged on an average day</span><span><i class="key ref"></i>Usable capacity</span></div>
+          <div class="chart" id="charge-chart"></div>
+          <p class="caption" id="charge-note"></p>
+          <details class="table-view"><summary>Month-by-month table</summary><div id="charge-table"></div></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-house" role="tabpanel" data-tab="house" hidden>
+      <div class="card">
+        <h2>Your house: the inputs used</h2>
+        <p class="caption" id="house-caption"></p>
+        <div class="tiles house" id="house-tiles"></div>
+        <div class="two">
+          <div>
+            <h3 class="sub">Average use per day, by month and time of day</h3>
+            <p class="caption" id="usage-caption">Split by the plan's price periods.</p>
+            <div class="legend" id="usage-legend"></div>
+            <div class="chart" id="usage-chart"></div>
+          </div>
+          <div>
+            <h3 class="sub">How much you use in a day</h3>
+            <p class="caption" id="bins-caption"></p>
+            <div class="chart" id="bins-chart"></div>
+          </div>
+        </div>
+        <h3 class="sub gap" id="plan-title">Plan prices</h3>
+        <div id="plan-table"></div>
+      </div>
+
+        <div class="card">
+          <div class="row-head">
+            <div><h2>Average day</h2><p class="caption" id="day-caption">Your use and the panels' output per hour.</p></div>
+            <div class="seg" id="season" role="group" aria-label="Season">
+              <button type="button" data-v="all" aria-pressed="true">All year</button>
+              <button type="button" data-v="summer" aria-pressed="false">Summer</button>
+              <button type="button" data-v="winter" aria-pressed="false">Winter</button>
+            </div>
+          </div>
+          <div class="legend" id="day-legend"></div>
+          <div class="chart" id="day-chart"></div>
+        </div>
+    </div>
+
+    <div class="tab" id="tab-method" role="tabpanel" data-tab="method" hidden>
+      <div class="card">
+        <h2>How it's worked out</h2>
+        <div id="method-body"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+</body>
+</html>

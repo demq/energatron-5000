@@ -47,6 +47,7 @@ from energatron.adapters.cli.commands import (
     watch,
     whatif,
     whatif_live,
+    whatif_serve,
 )
 from energatron.adapters.cli.output import (
     CommandOutput,
@@ -101,6 +102,7 @@ app.command("whatif-try")(whatif_live.whatif_try)
 app.command("whatif-charge")(whatif_live.whatif_charge)
 app.command("mcp")(mcp.mcp)
 app.command("serve")(serve.serve)
+app.command("whatif-serve")(whatif_serve.whatif_serve)
 app.command("watch")(watch.watch)
 app.add_typer(schedule.app, name="schedule")
 

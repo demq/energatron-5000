@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   to five panel sizes, with the share of days it would fill and a solar-only run of the full simulation
   (`whatif_charge`).
 - Both are read paths, so `energatron serve` answers them at `/api/v1/whatif-try` and `/api/v1/whatif-charge`.
+- `energatron whatif-serve`: an interactive what-if page on its own local server (port 8766 by default) that
+  recalculates as you type, with Results, Solar charge, Your house and How it's worked out tabs. Same access checks as
+  `serve` (loopback, per-launch token, Host and origin), compute-only `POST` routes, a strict Content-Security-Policy
+  (its own script and stylesheet only); it writes nothing. `serve` itself is unchanged.
 
 ### Added (P12, solar and battery what-if)
 

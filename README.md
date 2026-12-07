@@ -106,8 +106,8 @@ Each recommendation cites the datasets, plan snapshots and parameters behind it,
 <td valign="top">
 
 **🖥️ Terminal, browser or agent**<br>
-HTML reports for the recommendation and your usage, a read-only local web UI (`energatron serve`), and the same answers
-as JSON for scripts.
+HTML reports for the recommendation and your usage, a read-only local web UI (`energatron serve`), an interactive solar
+and battery what-if page (`energatron whatif-serve`), and the same answers as JSON for scripts.
 
 </td>
 </tr>
@@ -426,9 +426,9 @@ Two read-only commands answer at once, from the pipeline's last run, without wri
 candidate in `whatif.yaml` (the first, or `--candidate`) and change what you pass:
 
 ```bash
-uv run energatron whatif-try --pv-kwp 8 --battery-kwh 16 --price 21000 --price-basis gross --warranty-years 10
+uv run energatron whatif-try --pv-kwp <kW> --battery-kwh <kWh> --price <dollars> --price-basis gross --warranty-years <years>
 uv run energatron whatif-try --candidate <id> --tariff <offer snapshot id>
-uv run energatron whatif-charge --sizes 5,6.6,10 --battery-kwh 27
+uv run energatron whatif-charge --sizes <kW,kW,kW> --battery-kwh <kWh>
 uv run energatron whatif-charge --source all
 ```
 
@@ -441,7 +441,34 @@ uv run energatron whatif-charge --source all
   every kWh the panels make. The JSON (`whatif_charge`) holds both, the share of days it would fill, and the full
   simulation with grid charging switched off (the battery also empties into the evening).
 - Both answer `GET /api/v1/whatif-try` and `/api/v1/whatif-charge` on `energatron serve` too, with the options as
-  query parameters (`pv_kwp=8`, `sizes=5,6.6`).
+  query parameters (`pv_kwp=<kW>`, `sizes=<kW,kW>`).
+
+### The interactive what-if page
+
+```bash
+uv run energatron whatif-serve --open
+uv run energatron whatif-serve --port 0
+```
+
+`whatif-serve` reads the workspace once and serves a page that recalculates as you type: panel, battery and inverter
+size, the quote's cost lines (before or after the STC discount, less any installer discount), the plan, the feed-in,
+the warranty and the finance assumptions. Its tabs:
+
+- **Results**: the first year's saving, the cost after rebates, the years to repay, where you stand at the end of the
+  warranty, NPV and IRR; the cash position year by year, the monthly bill now and with the system, the year's energy
+  flows, the rebate breakdown, and a size check (the saving across battery and panel sizes).
+- **Solar charge**: how full the battery could get from solar alone, month by month, for up to five panel sizes, and
+  how it would actually run with grid charging switched off.
+- **Your house**: what the calculation runs on: your use by month split into the plan's price periods, how your days
+  spread across bands of daily use, the plan's prices and your share of use in each, the average day against the
+  panels' output, and the solar yield.
+- **How it's worked out**.
+
+"Copy as whatif.yaml candidate" copies the system you tried as a `candidates:` entry, so it can join the recorded
+report. Like `serve` it listens on this machine only, with a new sign-in token in the address it prints at every start,
+and writes nothing; the inputs you type stay in the browser's local storage. It runs on its own port (8766 by default),
+so `serve` can run beside it. After `energatron run` or `fetch-pv`, restart it to read the new results. It needs the
+pipeline to have run once, and a landed PVGIS response for systems with panels.
 
 ## Deciding and switching
 

@@ -81,26 +81,35 @@ class Access:
         return scheme.lower() == "bearer" and self.matches(value.strip())
 
 
-def secure(response: Response, path: str) -> Response:
-    """Add the security headers every response carries (P10 spec §5.4)."""
+def secure(response: Response, path: str, app_policy: str = APP_POLICY) -> Response:
+    """Add the security headers every response carries (P10 spec §5.4); `app_policy` is the app's own
+    Content-Security-Policy (`whatif-serve` allows its own script, P13 spec §6)."""
     for name, value in HEADERS.items():
         response.headers[name] = value
-    policy = REPORT_POLICY if path.startswith(REPORTS_PREFIX) else APP_POLICY
+    policy = REPORT_POLICY if path.startswith(REPORTS_PREFIX) else app_policy
     response.headers["Content-Security-Policy"] = policy
     return response
 
 
+_secure = secure
 Next = Callable[[Request], Awaitable[Response]]
 
 
-def middleware(access: Access) -> Callable[[Request, Next], Awaitable[Response]]:
-    """The checks, as an HTTP middleware: `app.middleware("http")(middleware(access))`."""
+def middleware(
+    access: Access, *, post_paths: frozenset[str] = POST_PATHS, policy: str = APP_POLICY
+) -> Callable[[Request, Next], Awaitable[Response]]:
+    """The checks, as an HTTP middleware: `app.middleware("http")(middleware(access))`. `post_paths` are the routes
+    that take a `POST` and `policy` the app's Content-Security-Policy: `serve`'s by default, `whatif-serve` passes its
+    own (P13 spec §6)."""
+
+    def secure(response: Response, path: str) -> Response:
+        return _secure(response, path, policy)
 
     async def check(request: Request, call_next: Next) -> Response:
         path = request.url.path
         if request.headers.get("host") not in access.hosts():
             return secure(PlainTextResponse(BAD_HOST, status_code=400), path)
-        allowed = ("GET", "HEAD", "POST") if path in POST_PATHS else ("GET", "HEAD")
+        allowed = ("GET", "HEAD", "POST") if path in post_paths else ("GET", "HEAD")
         if request.method not in allowed:
             return secure(PlainTextResponse(NOT_ALLOWED, status_code=405, headers={"Allow": ", ".join(allowed)}), path)
         token = request.query_params.get("token")
