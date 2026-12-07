@@ -39,6 +39,9 @@
   §11 lists: `core/der/`, `core/models/der.py`, `der_rules/`, the `PvProvider` port and `adapters/pv/`,
   `ServiceContext.pv`, `fetch_pv` and `whatif` services, the `der_whatif` stage, the new kinds and the two P12 warnings,
   edited in place
+  2026-12-07 rev 14 (P13.1.1): the additive changes the P13 spec (`../2026-12/2026-12-07_p13-interactive-whatif-spec.md`)
+  §8 lists: `core/der/explore.py`, `services/whatif_live.py`, the what-if app and its static page in `adapters/http`,
+  the four P13 kinds, and `whatif-serve` as the third command that serves after printing its result, edited in place
 - **Deliverable:** D1 of [`2026-10-23_handover-next-planning-stage.md`](2026-10-23_handover-next-planning-stage.md) §8
 - **Builds on:** [`2026-10-23_data-pipeline-plan.md`](2026-10-23_data-pipeline-plan.md) rev 6, called "the plan"
 - **For:** the agent or person implementing P0 and P1, and every later phase spec
@@ -170,6 +173,7 @@ src/energatron/
 │   └── operations.py  (reminders, the cheaper-plan test, notifications, the launchd plist)          P7
 │   └── workspace_template.py  toml_text.py  (P8 spec §3.2, §7)                                   P8
 │   └── der/{pv,dispatch,feed_in,rebates,finance,whatif}.py  models/der.py  (P12 spec §3-§9)     P12
+│   └── der/explore.py  (P13 spec §3)                                                          P13
 ├── ports/                   typing.Protocol definitions only (§4)
 │   └── catalog.py  blobs.py  sources.py  vcs.py  pipeline.py  offers.py  clock.py                P0
 │       setup.py  (`WorkspaceSetup`: `init`'s git, uv, DVC and pre-commit steps)                  P8
@@ -190,6 +194,7 @@ src/energatron/
 │   ├── init.py  demo.py  upgrade.py  migrate.py  diagnose.py  (P8 spec §4-§8)                    P8
 │   └── datasets.py  usage_summary.py  compare.py  explain.py  (P9 spec §3)                      P9
 │   └── fetch_pv.py  whatif.py  stages/der_whatif.py  (P12 spec §8-§10)                           P12
+│   └── whatif_live.py  (P13 spec §4)                                                           P13
 ├── adapters/
 │   ├── wiring.py            composition root: build_context() (P0), code_fingerprint() (P1)       P0
 │   │                        notifier(), launchd() (P7)
@@ -200,6 +205,8 @@ src/energatron/
 │   ├── envelope.py  reads.py  (the `cli_result` envelope; every read path, shared by cli and http)    P10
 │   ├── http/                app, reader, security, api, views, pages, style, server (P10 spec §4-§7)        P10
 │   │                        cli/commands/ gains serve.py
+│   │                        + whatif_app.py, static/whatif/ (P13 spec §6); cli/commands/ gains
+│   │                        whatif_live.py (whatif-try, whatif-charge, whatif-serve)                       P13
 │   ├── workspace.py         find the workspace root; read workspace and private config files      P0
 │   ├── storage/             jsonl_catalog.py, fs_blobs.py                                         P1
 │   ├── sources/             registry.py, plus one module per source type                          P1
@@ -892,7 +899,7 @@ Not found → `E_NOT_A_WORKSPACE`. Only `version`, `--help` and `init` (P8) work
   - The one exception is `energatron mcp` (P9 spec §5.1): once it serves, stdout carries MCP JSON-RPC messages, one
     per line. An error before it serves is printed as for any command.
   - The second is `energatron serve` (P10 spec §7): it prints its one result once it listens, then nothing more on
-    stdout while it serves.
+    stdout while it serves. The third, `energatron whatif-serve` (P13 spec §6), does the same.
 - **stderr** carries logs, progress, human-mode warnings and tracebacks.
   - Progress (rev 12): in human mode `run` prints one plain line per phase and per stage start and end, such as
     `  [ 7/20] usage_profile done in 12.3s`, through the redacting writer, at every log level. With `--json` it

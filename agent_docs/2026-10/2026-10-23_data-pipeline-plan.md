@@ -100,6 +100,10 @@
   approved, from the brief of the same date: a PVGIS profile landed by `energatron fetch-pv` (location rounded to 0.1°),
   a rule-based dispatch simulator, a separate feed-in credit, dated STC rules as package data, finance, the
   `der_whatif` stage and `energatron whatif`; §16 Q7 answered (§15, §16).
+  2026-12-07 rev 21 — P13 interactive what-if spec (`../2026-12/2026-12-07_p13-interactive-whatif-spec.md`) approved,
+  from the brief of the same date: on-demand trial, size sweep, solar-only charge and household views; the read
+  commands `whatif-try` and `whatif-charge`; `energatron whatif-serve`, a separate local server whose one page has a
+  script, while `serve` stays script-free (§12, §15).
 - **Scope:** Electricity usage analysis from SA Power Networks (SAPN) interval data, gas usage from monthly bills,
   and comparison of retail offers (electricity, gas, and electricity + gas combos), with end-to-end traceability
   from every recommendation back to the exact data, offers and code that produced it.
@@ -1126,7 +1130,9 @@ instructions and skills, so there is no second copy to maintain.
    rebuilt. As built in P10 (rev 19, the P10 spec): read-only, listening on loopback only, with a per-launch token
    and Host and Origin checks; FastAPI calls the same read paths as the CLI, in process; the JSON API answers the
    CLI's own envelope; the pages are server-rendered HTML with no script, so no Node toolchain is needed (a script
-   frontend, if one is ever needed, keeps the rule above).
+   frontend, if one is ever needed, keeps the rule above). Rev 21 (P13): `energatron whatif-serve` is a separate local
+   server with the same access checks whose one page has a plain script (no build step) that draws what the API
+   returns; `serve` stays script-free.
 2. **Hosted multi-user service** only if it's clearly worth it. It needs:
    - auth and per-tenant isolation (tenant prefix on every catalog record and blob path)
    - Postgres and S3 behind the existing ports, and a job queue running the same stage functions
@@ -1164,9 +1170,10 @@ added without refactoring the core.
 | **P9 Agent interface** *(later)* | Local MCP server over the services; workspace skills/commands; agent-assisted bill transcription with validators and `extracted_by` | An agent completes a "monthly check-in" using only the tools, without reading `private/` or raw intervals (made concrete as the P9 spec §11) |
 | **P10 Local web UI** *(later)* | `energatron serve`: FastAPI + frontend over the services | All CLI read paths are available in the browser; no new logic outside adapters (made concrete as the P10 spec §11) |
 | **P12 Solar and battery what-if** | PVGIS profile (`fetch-pv`), dispatch simulation, feed-in credit, STC rebates, finance (IRR, NPV, payback), the `der_whatif` stage and report, `energatron whatif` | A what-if over generated data reproduces hand-checked answers, and the owner's workspace prices at least one candidate (made concrete as the P12 spec §13) |
+| **P13 Interactive what-if** | On-demand trial, size sweep, solar-only battery charge and household views over the P12 core; `whatif-try`, `whatif-charge`; `whatif-serve`, a separate local server with an interactive page | The page recalculates in a generated workspace and the owner's workspace serves it (made concrete as the P13 spec §9) |
 | **P11 Hosted service** *(only if justified)* | Postgres/S3 implementations of the ports, job queue, auth, tenancy, privacy compliance | Separate design doc and security review before any build |
 
-P9 and P10 started 2026-11-14; P12 started 2026-12-06; P11 is not scheduled. They are listed so that P0–P7 leave the right seams.
+P9 and P10 started 2026-11-14; P12 started 2026-12-06; P13 started 2026-12-07; P11 is not scheduled. They are listed so that P0–P7 leave the right seams.
 
 ---
 
