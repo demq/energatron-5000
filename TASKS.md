@@ -98,17 +98,19 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P13.2.3
-- Last commit: energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`
+- Last done: P13.3.1
+- Last commit: energatron-5000 `P13.3.1: pass the P13 agent acceptance`
 - Checks: pytest -q 4211 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P13.3.1 (P13 runs under `/phase`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P13.3.2 (owner: try `whatif-serve`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
 **Where we are**
 - P0-P8 and P10 are done and archived; the tool repo is public. P9 waits only on P9.3.2 (owner). P12 (solar and battery
   what-if): spec, build and agent acceptance done (P12.1.1-P12.3.1 committed); only P12.3.2 (owner) remains.
+  P13 (interactive what-if: `whatif-try`, `whatif-charge`, `whatif-serve`): spec, build and agent acceptance done
+  (P13.1.1-P13.3.1 committed and pushed on the owner's instruction of 2026-12-07); only P13.3.2 (owner) remains.
   P11 is not scheduled.
 - P12.3.1 found and fixed one defect: on a single-rate season the default policy grid-charged and held all day, so the
   battery never discharged. Now a season gets grid charging and hold only where some charge is dearer (spec §4.3 as built).
@@ -116,6 +118,8 @@ Then clear the context and type `/next`.
 - The battery STC factors in `der_rules/au.yaml` for 2025 and 2027-2030 come from secondary sources: the owner checks.
 
 **Read first** (for the next session)
+- P13: its spec `agent_docs/2026-12/2026-12-07_p13-interactive-whatif-spec.md`, D1 rev 14. `whatif-serve` is a separate
+  server; `serve` stays script-free (P10).
 - P12: its spec `agent_docs/2026-12/2026-12-06_p12-solar-battery-whatif-spec.md` (the section of the sub-task), D1 rev 13.
 - P9.3.2: its lines under P9 below. For any change to the web UI: the P10 spec
   (`agent_docs/2026-11/2026-11-14_p10-local-web-ui-spec.md`) and D1 rev 11 §3 (the `http` contracts), §8.4, §8.5, §8.7.
@@ -738,7 +742,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
   - Handover: P13 spec approved on the owner's instruction (self-review: a separate server keeps P10's script-free
     `serve`; input is a one-candidate `der_whatif_config`); plan rev 21, D1 rev 14.
 
-#### P13.2 Build ⬜
+#### P13.2 Build ✅
 - ✅ **P13.2.1** Explore core.
   - `core/der/explore.py`: most charge from solar alone, solar-only dispatch summary, warranty view, household view.
   - Refs: the P13 spec §3, §7.
@@ -764,10 +768,18 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
   - Handover: `energatron whatif-serve` (port 8766; `adapters/http/whatif_app.py`, `static/whatif/{index.html,whatif.js,whatif.css}`), `security.middleware(access, post_paths=, policy=)` and `server.run_app` generalised (`serve` unchanged), README section and tile, CHANGELOG (4211 tests). Decision: the page builds a one-candidate `der_whatif_config` and the API answers the CLI envelope (`command: whatif-serve`). Watch: the app reads the workspace once; restart after a run.
 
 #### P13.3 Acceptance ⬜
-- ⬜ **P13.3.1** P13 acceptance (agent part).
+- ✅ **P13.3.1** P13 acceptance (agent part).
   - Refs: the P13 spec §9 (agent).
   - Files: `TASKS.md`.
   - Done when: the agent checks pass; `TASKS.md` gets counts and pass/fail only.
+  - Result: checks pass (4211 tests); scratch `init --demo` + generated PVGIS (landed) + `whatif.yaml` (2 candidates),
+    `run`: `whatif-try --json` and `whatif-charge --json` one envelope each, `whatif-try`'s year-1 saving equals
+    `whatif`'s for the same candidate; `whatif-serve --port 0 --json`: one `serve_result`, no token 401, page and a trial
+    over HTTP with the token, SIGINT exit 0, nothing more on stdout, workspace unchanged; owner's workspace: both read
+    commands answer and the page loads (all four tabs), read-only; privacy scan 0 violations (629 paths, 118 commits).
+    Pass.
+  - Handover: P13 agent acceptance passed. Watch: a scratch folder delete is held by the permission hook, so use new
+    folder names for scratch workspaces.
 - ⬜ **P13.3.2** Owner: try it.
   - Why: the real workspace, its quotes and the backups are the owner's.
   - Refs: the P13 spec §9 (owner).
@@ -776,6 +788,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
 
 ## Log (newest first)
 
+- 2026-12-07 · P13.3.1 · agent acceptance passed (4211 tests; demo `whatif-try` equals `whatif`; `whatif-serve` token, page, trial, SIGINT exit 0; owner's workspace read-only checks; privacy scan clean) · self-review · energatron-5000 `P13.3.1: pass the P13 agent acceptance`
 - 2026-12-07 · P13.2.3 · `energatron whatif-serve`: a separate local server with the interactive page (Results, Solar charge, Your house, How it's worked out), strict CSP, compute-only POSTs; README; 4211 tests · self-review · energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`
 - 2026-12-07 · P13.2.2 · `Household` loaded once; `trial`, `sweep`, `charge`, `house`; `whatif-try` and `whatif-charge` read commands and API routes; README; 4199 tests · self-review · energatron-5000 `P13.2.2: add the live what-if service and the whatif-try and whatif-charge commands`
 - 2026-12-07 · P13.2.1 · solar-only most-charge bound, solar-only dispatch summary, warranty view and household helpers in `core/der/explore.py`; 4174 tests · self-review · energatron-5000 `P13.2.1: add the explore core for the interactive what-if`
