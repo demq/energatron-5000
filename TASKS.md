@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P13.1.1
-- Last commit: energatron-5000 `P13.1.1: approve the P13 interactive what-if spec and apply plan rev 21 and D1 rev 14`
-- Checks: pytest -q 4161 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
+- Last done: P13.2.1
+- Last commit: energatron-5000 `P13.2.1: add the explore core for the interactive what-if`
+- Checks: pytest -q 4174 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P13.2.1 (P13 runs under `/phase`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P13.2.2 (P13 runs under `/phase`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -739,11 +739,12 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
     `serve`; input is a one-candidate `der_whatif_config`); plan rev 21, D1 rev 14.
 
 #### P13.2 Build ⬜
-- ⬜ **P13.2.1** Explore core.
+- ✅ **P13.2.1** Explore core.
   - `core/der/explore.py`: most charge from solar alone, solar-only dispatch summary, warranty view, household view.
   - Refs: the P13 spec §3, §7.
   - Files: `src/energatron/core/der/explore.py`, `tests/unit/core/test_der_explore.py`.
   - Done when: the standard checks pass; the §3.1 properties and the hand-checked cases pass.
+  - Handover: `core/der/explore.py`: `most_charge` (upper bound: empty, no grid, no discharge), `solar_only`/`charge_days`, `warranty`/`cumulative`, household helpers (4174 tests). Decision: §3.4 built as helpers the service assembles (spec updated). Watch: day/month indexes are dense ints the caller builds.
 - ⬜ **P13.2.2** Live service and read commands.
   - `services/whatif_live.py` (`Household`, `trial`, `sweep`, `charge`, `house`), kinds `whatif_trial`, `whatif_sweep`,
     `whatif_charge`, `whatif_house` v1, `energatron whatif-try` and `whatif-charge`, their read paths, README, CHANGELOG.
@@ -773,6 +774,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
 
 ## Log (newest first)
 
+- 2026-12-07 · P13.2.1 · solar-only most-charge bound, solar-only dispatch summary, warranty view and household helpers in `core/der/explore.py`; 4174 tests · self-review · energatron-5000 `P13.2.1: add the explore core for the interactive what-if`
 - 2026-12-07 · P13.1.1 · P13 spec approved from the interactive what-if brief (a separate `whatif-serve`; `serve` unchanged); plan rev 21, D1 rev 14 · self-review · energatron-5000 `P13.1.1: approve the P13 interactive what-if spec and apply plan rev 21 and D1 rev 14`
 - 2026-12-07 · P12.3.1 · agent acceptance passed (4161 tests; demo what-if 12 priced lines, 4/4 checks; dry run in the owner's workspace made no request; privacy scan clean); fixed the default policy on single-rate seasons; README says to commit `private.dvc` and `whatif.yaml` · self-review · energatron-5000 `P12.3.1: pass the P12 agent acceptance; a single-rate plan no longer grid-charges`
 - 2026-12-06 · P12.2.5 · `energatron whatif [--scenario]` and `whatif_result` v1 over the stage's report, shared read path (HTTP API); README; 4159 tests · self-review · energatron-5000 `P12.2.5: add energatron whatif and its read path`

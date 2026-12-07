@@ -100,6 +100,10 @@ per day: solar into the battery (at the cells), peak state of charge, whether it
 - the plan's charges: label, windows as text, first-block price, the share of the year's use in each; the cheapest
   window's hours and, when the tariff has a free-window allowance, the household's use in it and the days over it.
 
+Built so in P13.2.1: §3.4 is a set of helpers (`daily_bands`, `charge_split`, `hourly`, `cheap_window`,
+`window_hours`, `sum_by`, `mean_by`) that the service assembles, rather than one `house_view` function; the last daily
+band starts at the band edge at or below the 98th percentile, so it always holds a day.
+
 ## 4. Service (`services/whatif_live.py`)
 
 `Household.load(ctx, *, candidate: str | None = None)` reads, as the stage does: the tariffs mart, the local intervals
