@@ -1,0 +1,127 @@
+{
+  "battery_kwh": 10.0,
+  "kind": "whatif_charge",
+  "pv_available": true,
+  "reserve_kwh": 0.0,
+  "room_kwh": 10.0,
+  "round_trip_efficiency": 0.9,
+  "schema_version": 1,
+  "sizes": [
+    {
+      "months": [
+        {
+          "all": 9.859,
+          "all_full_share": 0.645,
+          "all_uncapped": 10.149,
+          "days": 31,
+          "month": "2025-05",
+          "pv": 10.698,
+          "surplus": 5.475,
+          "surplus_full_share": 0.0,
+          "surplus_uncapped": 5.475
+        },
+        {
+          "all": 8.959,
+          "all_full_share": 0.0,
+          "all_uncapped": 8.959,
+          "days": 30,
+          "month": "2025-06",
+          "pv": 9.443,
+          "surplus": 4.5,
+          "surplus_full_share": 0.0,
+          "surplus_uncapped": 4.5
+        }
+      ],
+      "size": 3.0,
+      "year": {
+        "all": 9.497,
+        "all_full_share": 0.431,
+        "all_uncapped": 9.96,
+        "days": 153,
+        "month": "year",
+        "pv": 10.499,
+        "surplus": 5.358,
+        "surplus_full_share": 0.0,
+        "surplus_uncapped": 5.358
+      }
+    },
+    {
+      "months": [
+        {
+          "all": 10.0,
+          "all_full_share": 1.0,
+          "all_uncapped": 20.298,
+          "days": 31,
+          "month": "2025-05",
+          "pv": 21.396,
+          "surplus": 10.0,
+          "surplus_full_share": 1.0,
+          "surplus_uncapped": 15.224
+        },
+        {
+          "all": 10.0,
+          "all_full_share": 1.0,
+          "all_uncapped": 17.918,
+          "days": 30,
+          "month": "2025-06",
+          "pv": 18.887,
+          "surplus": 10.0,
+          "surplus_full_share": 1.0,
+          "surplus_uncapped": 13.028
+        }
+      ],
+      "size": 6.0,
+      "year": {
+        "all": 10.0,
+        "all_full_share": 1.0,
+        "all_uncapped": 19.921,
+        "days": 153,
+        "month": "year",
+        "pv": 20.998,
+        "surplus": 10.0,
+        "surplus_full_share": 1.0,
+        "surplus_uncapped": 14.909
+      }
+    }
+  ],
+  "solar_charge_kw": 5.0,
+  "solo": {
+    "battery_kwh": 10.0,
+    "hold": "tariff",
+    "months": [
+      {
+        "charge": 5.072,
+        "days": 31,
+        "discharge": 4.677,
+        "full_share": 1.0,
+        "month": "2025-05",
+        "peak_soc": 10.0,
+        "pv": 21.396,
+        "spare": 10.701
+      },
+      {
+        "charge": 5.138,
+        "days": 30,
+        "discharge": 4.872,
+        "full_share": 1.0,
+        "month": "2025-06",
+        "peak_soc": 10.0,
+        "pv": 18.887,
+        "spare": 8.317
+      }
+    ],
+    "pv_kwp": 6.0,
+    "reserve_kwh": 0.0,
+    "solar_charge_kw": 5.0,
+    "year": {
+      "charge": 5.15,
+      "days": 153,
+      "discharge": 4.859,
+      "full_share": 1.0,
+      "month": "year",
+      "peak_soc": 10.0,
+      "pv": 20.998,
+      "spare": 10.287
+    }
+  }
+}

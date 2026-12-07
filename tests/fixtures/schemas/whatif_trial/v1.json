@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "energy_balanced": true,
+    "soc_bounded": true
+  },
+  "energy": {
+    "curtailed_kwh": 0.0,
+    "discharge_kwh": 743.4,
+    "export_kwh": 2403.7,
+    "grid_to_battery_kwh": 829.8,
+    "import_kwh": 1140.4,
+    "load_kwh": 1862.3,
+    "pv_kwh": 3212.7,
+    "pv_to_battery_kwh": 0.8,
+    "pv_to_house_kwh": 808.2,
+    "self_consumption": 0.2518,
+    "self_sufficiency": 0.8332
+  },
+  "kind": "whatif_trial",
+  "pv": {
+    "azimuth": 180.0,
+    "dataset_id": "pv_pvgis-20260102T030405-ad21e5e8",
+    "end_year": 2019,
+    "loss_pct": 14.0,
+    "start_year": 2019,
+    "tilt": 20.0
+  },
+  "result": {
+    "annual": {
+      "baseline": "764.01",
+      "full": "300.26",
+      "saving_battery": "125.14",
+      "saving_solar": "338.61",
+      "saving_total": "463.75",
+      "solar_only": "425.40"
+    },
+    "battery": {
+      "cycles": 74.34,
+      "full_at_peak_share": 1.0
+    },
+    "candidate": "both",
+    "finance": {
+      "discount_rate": 0.06,
+      "discounted_payback_years": null,
+      "energy_inflation": 0.03,
+      "flows": [
+        -10580.0,
+        463.75
+      ],
+      "irr": 0.016844,
+      "npv": -3994.75,
+      "payback_years": 20.65
+    },
+    "monthly": [
+      {
+        "baseline": "153.08",
+        "discharge_kwh": 144.994,
+        "export_kwh": 497.354,
+        "full": "59.74",
+        "full_at_peak_share": 1.0,
+        "grid_to_battery_kwh": 165.622,
+        "import_kwh": 227.634,
+        "month": "2025-05",
+        "pv_kwh": 663.277,
+        "pv_to_battery_kwh": 0.108
+      },
+      {
+        "baseline": "149.20",
+        "discharge_kwh": 146.146,
+        "export_kwh": 411.862,
+        "full": "61.60",
+        "full_at_peak_share": 1.0,
+        "grid_to_battery_kwh": 162.346,
+        "import_kwh": 225.308,
+        "month": "2025-06",
+        "pv_kwh": 566.609,
+        "pv_to_battery_kwh": 0.124
+      }
+    ],
+    "reason": null,
+    "rebates": {
+      "battery_stcs": 57,
+      "gross": "14000.00",
+      "net": "10580.00",
+      "price_basis": "gross",
+      "solar_stcs": 33,
+      "stc_price": "38",
+      "value": "3420.00"
+    },
+    "scenario": "base",
+    "status": "priced",
+    "system": {
+      "battery_kwh": 10.0,
+      "discharge_kw": 5.0,
+      "export_limit_kw": 5.0,
+      "grid_charge_kw": 5.0,
+      "inverter_kw": 5.0,
+      "pv_kwp": 6.0,
+      "reserve_pct": 0.0,
+      "round_trip_efficiency": 0.9,
+      "solar_charge_kw": 5.0
+    }
+  },
+  "schema_version": 1,
+  "tariff": "MANUAL-TEST-TOU~20250701T000000Z~89fc8b43",
+  "warranty": {
+    "cycles": 743.4,
+    "discounted_position": -6865.74,
+    "pays_back": false,
+    "position": -5483.35,
+    "recovered_share": 0.4817,
+    "savings": 5096.65,
+    "years": 10
+  },
+  "window_end": "2025-09-30",
+  "window_start": "2025-05-01",
+  "years": [
+    {
+      "cumulative": -10580.0,
+      "discounted": -10580.0,
+      "flow": -10580.0,
+      "year": 0
+    },
+    {
+      "cumulative": -10116.25,
+      "discounted": -10142.5,
+      "flow": 463.75,
+      "year": 1
+    }
+  ]
+}

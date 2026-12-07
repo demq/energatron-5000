@@ -31,7 +31,7 @@ from energatron.services import diagnose as diagnose_service
 from energatron.services import explain as explain_service
 from energatron.services import gas_bill as gas_bill_service
 from energatron.services import landing as landing_service
-from energatron.services import pipeline_sync, usage_summary
+from energatron.services import pipeline_sync, usage_summary, whatif_live
 from energatron.services import status as status_service
 from energatron.services import whatif as whatif_service
 from energatron.services.context import ServiceContext, ServiceResult
@@ -148,6 +148,42 @@ class WhatifArgs(Args):
 
 def _whatif(context: ServiceContext, args: WhatifArgs) -> ServiceResult:
     return whatif_service.whatif(context, scenario=args.scenario)
+
+
+class WhatifTryArgs(Args):
+    candidate: str | None = None
+    pv_kwp: float | None = Field(None, ge=0, le=100)
+    battery_kwh: float | None = Field(None, ge=0, le=500)
+    inverter_kw: float | None = Field(None, ge=0, le=100)
+    price: float | None = Field(None, ge=0)
+    price_basis: Literal["net", "gross"] | None = None
+    tariff: str | None = None
+    warranty_years: int = Field(10, ge=1, le=50)
+
+
+def _whatif_try(context: ServiceContext, args: WhatifTryArgs) -> ServiceResult:
+    return whatif_live.try_system(
+        context,
+        candidate=args.candidate,
+        tariff=args.tariff,
+        warranty_years=args.warranty_years,
+        pv_kwp=args.pv_kwp,
+        battery_kwh=args.battery_kwh,
+        inverter_kw=args.inverter_kw,
+        price=args.price,
+        price_basis=args.price_basis,
+    )
+
+
+class WhatifChargeArgs(Args):
+    candidate: str | None = None
+    sizes: str | None = None
+    battery_kwh: float | None = Field(None, ge=0, le=500)
+    source: Literal["surplus", "all"] | None = None  # what the text shows (default surplus); the JSON holds both
+
+
+def _whatif_charge(context: ServiceContext, args: WhatifChargeArgs) -> ServiceResult:
+    return whatif_live.charge_of(context, candidate=args.candidate, sizes=args.sizes, battery_kwh=args.battery_kwh)
 
 
 def _compare(context: ServiceContext, args: CompareArgs) -> ServiceResult:
@@ -319,6 +355,8 @@ SCHEDULE_STATUS = ReadPath("schedule/status", "schedule", ("schedule", "status")
 VERSION = ReadPath("version", "version", ("version",), NoArgs, _version, needs_workspace=False)
 GAS_BILL_CHECK = ReadPath("gas-bill/check", "gas-bill", ("gas-bill", "check"), GasBillCheckArgs, _gas_bill_check)
 WHATIF = ReadPath("whatif", "whatif", ("whatif",), WhatifArgs, _whatif)
+WHATIF_TRY = ReadPath("whatif-try", "whatif-try", ("whatif-try",), WhatifTryArgs, _whatif_try)
+WHATIF_CHARGE = ReadPath("whatif-charge", "whatif-charge", ("whatif-charge",), WhatifChargeArgs, _whatif_charge)
 GAS_BILL_TEXT = ReadPath(
     "gas-bill/text", "gas-bill", ("gas-bill", "text"), GasBillTextArgs, _gas_bill_text, document=True
 )
@@ -340,5 +378,8 @@ READS: tuple[ReadPath, ...] = (
     GAS_BILL_CHECK,
     GAS_BILL_TEXT,
     WHATIF,
+    WHATIF_TRY,
+    WHATIF_CHARGE,
 )
-"""Every read path, in the P10 spec §3.2's order, then P12's `whatif` (P12 spec §10)."""
+"""Every read path, in the P10 spec §3.2's order, then P12's `whatif` (P12 spec §10), then P13's `whatif-try` and
+`whatif-charge` (P13 spec §5)."""

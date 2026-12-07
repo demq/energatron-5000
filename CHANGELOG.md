@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added (P13, interactive what-if)
+
+- `energatron whatif-try`: price one solar and battery system now, starting from a `whatif.yaml` candidate with panel,
+  battery, inverter, price, plan or warranty changed (`whatif_trial`): the year-1 saving, the cost after rebates, the
+  years to repay, the position at the end of the warranty, NPV and IRR. Nothing is written.
+- `energatron whatif-charge`: how full the battery could get from solar alone on an average day of each month, for up
+  to five panel sizes, with the share of days it would fill and a solar-only run of the full simulation
+  (`whatif_charge`).
+- Both are read paths, so `energatron serve` answers them at `/api/v1/whatif-try` and `/api/v1/whatif-charge`.
+
 ### Added (P12, solar and battery what-if)
 
 - `energatron fetch-pv`: lands a PVGIS hourly output series for the site (a new public source, `pv_pvgis`), with the

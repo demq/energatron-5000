@@ -1,0 +1,35 @@
+{
+  "batteries": [
+    {
+      "full_at_peak_share": null,
+      "saving_battery": "0.00",
+      "saving_total": "338.61",
+      "size": 0.0
+    },
+    {
+      "full_at_peak_share": 1.0,
+      "saving_battery": "120.52",
+      "saving_total": "459.13",
+      "size": 5.0
+    }
+  ],
+  "battery_kwh": 10.0,
+  "inverter_kw": 5.0,
+  "kind": "whatif_sweep",
+  "panels": [
+    {
+      "full_at_peak_share": 1.0,
+      "saving_battery": "132.12",
+      "saving_total": "389.25",
+      "size": 3.0
+    },
+    {
+      "full_at_peak_share": 1.0,
+      "saving_battery": "125.14",
+      "saving_total": "463.75",
+      "size": 6.0
+    }
+  ],
+  "pv_kwp": 6.0,
+  "schema_version": 1
+}

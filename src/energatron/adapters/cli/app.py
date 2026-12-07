@@ -46,6 +46,7 @@ from energatron.adapters.cli.commands import (
     version,
     watch,
     whatif,
+    whatif_live,
 )
 from energatron.adapters.cli.output import (
     CommandOutput,
@@ -96,6 +97,8 @@ app.command("usage")(usage.usage)
 app.command("compare")(compare.compare)
 app.command("explain")(explain.explain)
 app.command("whatif")(whatif.whatif)
+app.command("whatif-try")(whatif_live.whatif_try)
+app.command("whatif-charge")(whatif_live.whatif_charge)
 app.command("mcp")(mcp.mcp)
 app.command("serve")(serve.serve)
 app.command("watch")(watch.watch)

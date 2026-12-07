@@ -1,0 +1,193 @@
+{
+  "annual_kwh": 1862.3,
+  "bands": [
+    {
+      "days": 1,
+      "high": 10.0,
+      "low": 0.0,
+      "share": 0.0065
+    },
+    {
+      "days": 152,
+      "high": null,
+      "low": 10.0,
+      "share": 0.9935
+    }
+  ],
+  "base": {
+    "candidates": [
+      {
+        "battery_kwh": 0.0,
+        "discharge_kw": null,
+        "existing_solar": false,
+        "export_limit_kw": null,
+        "grid_charge_kw": null,
+        "id": "solar",
+        "install_date": "2027-03-01",
+        "inverter_kw": 5.0,
+        "price": "6000",
+        "price_basis": "net",
+        "pv_kwp": 6.0,
+        "round_trip_efficiency": 0.9,
+        "solar_charge_kw": null
+      }
+    ],
+    "feed_in": {
+      "clock": "LOCAL",
+      "rate": "0.04",
+      "rates": []
+    },
+    "finance": {
+      "battery_fade": 0.02,
+      "battery_life_years": 12,
+      "discount_rate": 0.06,
+      "energy_inflation": 0.03,
+      "horizon_years": 25,
+      "inverter_replacement": null,
+      "pv_degradation": 0.005
+    },
+    "kind": "der_whatif_config",
+    "policy": {
+      "grid_charge": "tariff",
+      "hold": "tariff",
+      "reserve_pct": 0.0
+    },
+    "pv": {
+      "azimuth": null,
+      "loss_pct": 14.0,
+      "tilt": 20.0
+    },
+    "rebates": {
+      "battery_factor": null,
+      "stc_price": "38",
+      "zone": 3
+    },
+    "scenarios": [],
+    "schema_version": 1,
+    "tariff": "MANUAL-TEST-TOU~20250701T000000Z~89fc8b43"
+  },
+  "charges": [
+    {
+      "blocks": [
+        "40.0c"
+      ],
+      "label": "PEAK",
+      "season": "all year",
+      "share": 0.4135,
+      "windows": "every day 16:00-23:00"
+    },
+    {
+      "blocks": [
+        "20.0c"
+      ],
+      "label": "OFF_PEAK",
+      "season": "all year",
+      "share": 0.2148,
+      "windows": "every day 00:00-07:00"
+    }
+  ],
+  "cheap_window": {
+    "allowance_kwh": null,
+    "days_over_allowance": 0,
+    "hours": [
+      0,
+      1
+    ],
+    "kwh_per_day": 2.61,
+    "label": "OFF_PEAK",
+    "share": 0.2148
+  },
+  "days": 153,
+  "discounts_counted": [],
+  "discounts_not_counted": [],
+  "gst_rate": "0.10",
+  "interval_minutes": 30,
+  "kind": "whatif_house",
+  "labels": [
+    "PEAK",
+    "OFF_PEAK"
+  ],
+  "max_day_kwh": 16.14,
+  "median_day_kwh": 12.1,
+  "months": [
+    {
+      "by_charge": {
+        "OFF_PEAK": 2.58,
+        "PEAK": 4.88,
+        "SHOULDER": 4.57
+      },
+      "days": 31,
+      "kwh_per_day": 12.03,
+      "month": "2025-05",
+      "pv_per_kwp_day": 3.566
+    },
+    {
+      "by_charge": {
+        "OFF_PEAK": 2.66,
+        "PEAK": 5.02,
+        "SHOULDER": 4.45
+      },
+      "days": 30,
+      "kwh_per_day": 12.12,
+      "month": "2025-06",
+      "pv_per_kwp_day": 3.148
+    }
+  ],
+  "p90_day_kwh": 13.14,
+  "per_day_kwh": 12.17,
+  "profiles": [
+    {
+      "days": 153,
+      "load": [
+        0.354,
+        0.347
+      ],
+      "name": "all",
+      "pv_per_kwp": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "days": 0,
+      "load": [
+        0.0,
+        0.0
+      ],
+      "name": "summer",
+      "pv_per_kwp": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "pv": {
+    "azimuth": 180.0,
+    "dataset_id": "pv_pvgis-20260102T030405-ad21e5e8",
+    "end_year": 2019,
+    "loss_pct": 14.0,
+    "start_year": 2019,
+    "tilt": 20.0
+  },
+  "pv_kwh_per_kwp_year": 1277.4,
+  "schema_version": 1,
+  "supply_per_day": "110.0c",
+  "tariff": "MANUAL-TEST-TOU~20250701T000000Z~89fc8b43",
+  "tariff_name": "A made-up retained offer",
+  "tariffs": [
+    {
+      "brand": "alpha",
+      "id": "TEST-FLAT@EME~20261001T000000Z~a16aaa5a",
+      "name": "Alpha Test Plan TEST-FLAT@EME"
+    },
+    {
+      "brand": "alpha",
+      "id": "TEST-TOU@EME~20261001T000000Z~31d3d029",
+      "name": "Alpha Test Plan TEST-TOU@EME"
+    }
+  ],
+  "weekday_per_day_kwh": 12.15,
+  "weekend_per_day_kwh": 12.23,
+  "window_end": "2025-09-30",
+  "window_start": "2025-05-01"
+}

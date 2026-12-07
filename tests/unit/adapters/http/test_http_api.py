@@ -36,6 +36,8 @@ CASES: dict[str, tuple[dict[str, str], list[str]]] = {
     "schedule/status": ({}, []),
     "version": ({}, []),
     "whatif": ({"scenario": "base"}, ["--scenario", "base"]),
+    "whatif-try": ({"warranty_years": "12"}, ["--warranty-years", "12"]),
+    "whatif-charge": ({"sizes": "5,6.6", "source": "all"}, ["--sizes", "5,6.6", "--source", "all"]),
 }
 
 

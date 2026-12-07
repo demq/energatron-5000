@@ -96,7 +96,7 @@ def run(inputs: Inputs) -> Outcome:
     for scenario in scenarios(inputs.config):
         tariff = inputs.tariffs[scenario.tariff or inputs.config.tariff]
         credit_of = _feed_in(scenario.feed_in or inputs.config.feed_in)
-        rules = _policy(inputs.config.policy, tariff, usage)
+        rules = policy_for(inputs.config.policy, tariff, usage)
         baseline = _bill(tariff, credit_of, usage, usage.kwh, np.zeros(len(usage.kwh)), inputs)
         for candidate in inputs.config.candidates:
             system = candidate.system(inputs.config.policy.reserve_pct)
@@ -150,7 +150,7 @@ def _local_windows(usage: Usage, ranges: Sequence[str]) -> npt.NDArray[np.bool_]
     return dispatch.window_flags(minute, [(w.start_minute, w.end_minute % MINUTES_PER_DAY) for w in windows])
 
 
-def _policy(config: PolicyConfig, tariff: Tariff, usage: Usage) -> Policy:
+def policy_for(config: PolicyConfig, tariff: Tariff, usage: Usage) -> Policy:
     """The tariff's default policy (P12 spec §4.3), with the config's explicit windows or `none` in its place."""
     base = dispatch.default_policy(tariff, usage)
     length = len(usage.kwh)

@@ -420,6 +420,29 @@ Each line gives the net cost (after STCs), the first year's saving, IRR, NPV at 
 report adds monthly bills and "full at peak": a battery full at the start of the peak on most days is bigger than the
 evening load it can serve.
 
+### Trying a system before it's in `whatif.yaml`
+
+Two read-only commands answer at once, from the pipeline's last run, without writing anything. Both start from a
+candidate in `whatif.yaml` (the first, or `--candidate`) and change what you pass:
+
+```bash
+uv run energatron whatif-try --pv-kwp 8 --battery-kwh 16 --price 21000 --price-basis gross --warranty-years 10
+uv run energatron whatif-try --candidate <id> --tariff <offer snapshot id>
+uv run energatron whatif-charge --sizes 5,6.6,10 --battery-kwh 27
+uv run energatron whatif-charge --source all
+```
+
+- `whatif-try` prices one system as the `der_whatif` stage would: the first year's saving, the cost after rebates,
+  the years to repay, where you stand at the end of the warranty, NPV and IRR (`whatif_trial` in `--json`, with the
+  monthly rows, the year-by-year cash position and the year's energy flows).
+- `whatif-charge` shows how full the battery could get from solar alone on an average day of each month, for up to
+  five panel sizes: the battery starts each day empty, takes no grid power and doesn't discharge, so it's an upper
+  bound. `--source surplus` (the default) counts only the solar the house doesn't use at that moment; `--source all`
+  every kWh the panels make. The JSON (`whatif_charge`) holds both, the share of days it would fill, and the full
+  simulation with grid charging switched off (the battery also empties into the evening).
+- Both answer `GET /api/v1/whatif-try` and `/api/v1/whatif-charge` on `energatron serve` too, with the options as
+  query parameters (`pv_kwp=8`, `sizes=5,6.6`).
+
 ## Deciding and switching
 
 The recommendation says `switch` or `stay`, whether that holds under the sensitivity checks (`robust`), and a date to

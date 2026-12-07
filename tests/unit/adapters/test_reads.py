@@ -48,7 +48,7 @@ def test_names_are_unique_and_in_the_spec_order() -> None:
     assert [path.name for path in reads.READS] == [
         "status", "datasets", "usage", "compare", "explain", "offers/diff", "landing", "backup/status", "diagnose",
         "fingerprint/check", "pipeline/check", "schedule/status", "version", "gas-bill/check", "gas-bill/text",
-        "whatif",
+        "whatif", "whatif-try", "whatif-charge",
     ]  # fmt: skip
     assert [path.document for path in reads.READS].count(True) == 1 and reads.GAS_BILL_TEXT.document
 
@@ -61,14 +61,15 @@ def test_argv_flags_are_declared_by_the_command(path: reads.ReadPath) -> None:
     assert path.command == name.split()[0]
 
 
-# The CLI parameter each argument field stands for: an option `--<field>` unless named here.
+# The CLI parameter each argument field stands for: an option `--<field>` (or hyphenated) unless named here.
 _ARGUMENTS = {"rec_id": "rec_id", "record": "source", "pdf_dataset_id": "pdf_dataset_id"}
 
 
 def _parameter(command: Any, field: str) -> Any:
     if field in _ARGUMENTS:
         return next(parameter for parameter in command.params if parameter.name == _ARGUMENTS[field])
-    return next(parameter for parameter in command.params if f"--{field}" in parameter.opts)
+    names = {f"--{field}", f"--{field.replace('_', '-')}"}  # P13's options are hyphenated
+    return next(parameter for parameter in command.params if names & set(parameter.opts))
 
 
 @pytest.mark.parametrize("path", reads.READS, ids=lambda path: path.name)
