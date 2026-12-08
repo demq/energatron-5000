@@ -22,6 +22,7 @@
 <p align="center">
   <a href="#-try-it-in-two-minutes">Try the demo</a> ·
   <a href="#-use-it-with-an-ai-agent">Use it with an AI agent</a> ·
+  <a href="#solar-and-battery-what-if">Solar &amp; battery what-if</a> ·
   <a href="#-how-it-compares">How it compares</a> ·
   <a href="#the-monthly-cycle-a-new-meter-download-to-a-recommendation">Manual</a> ·
   <a href="https://github.com/demq/energatron-5000">Source code on GitHub</a>
@@ -111,6 +112,19 @@ and battery what-if page (`energatron whatif-serve`), and the same answers as JS
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+**☀️ Thinking of solar and a battery? Check the quote first**<br>
+Price an installer's quote against your own half-hourly usage and a decade of PVGIS solar data for your site: the
+first year's saving, the cost after STC rebates, the years to repay, where you stand when the warranty ends, NPV and
+IRR. `energatron whatif-serve --open` gives a page that recalculates as you change the panel, battery and inverter
+size, the price or the plan, and shows how full the battery could get from solar alone in each month for several
+panel sizes. `whatif-try` and `whatif-charge` give the same answers in the terminal.
+[How to use it](#solar-and-battery-what-if).
+
+</td>
+</tr>
 </table>
 
 ## 🆚 How it compares
@@ -131,7 +145,8 @@ energatron-5000 goes deeper for one household that is willing to do a little set
 | Where your usage data goes | the retailer | the EME site (via AEMO) | **nowhere: it stays on your machine**¹ |
 | AI agent access | ✗ | ✗ (no API) | **✓ MCP server and skills** |
 | Regions | one retailer's | Australia | Australia: the South Australia profile ships today ([add your region](CONTRIBUTING.md)) |
-| Solar feed-in | varies | ✓ | not priced yet |
+| Solar feed-in | varies | ✓ | not in the plan ranking yet |
+| Solar + battery quote check | the installer's own estimate | ✗ | **✓ priced on your half-hourly data, payback to the warranty's end** |
 | Effort | none | minutes | a setup, then a download a month |
 
 **In short:** use EME for a quick look. Use energatron-5000 when you want an answer priced on

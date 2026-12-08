@@ -98,11 +98,11 @@ Then clear the context and type `/next`.
 ## State
 
 - Current: none
-- Last done: P13.3.1
-- Last commit: energatron-5000 `P13.3.1: pass the P13 agent acceptance`
+- Last done: P13.3.2
+- Last commit: energatron-5000 `P13.3.2: record the owner's P13 check and lead the README with the what-if`
 - Checks: pytest -q 4211 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
-- Next: P13.3.2 (owner: try `whatif-serve`); P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
+- Next: P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
 
 ## Hand-over (rewritten by every `/done`)
 
@@ -110,7 +110,8 @@ Then clear the context and type `/next`.
 - P0-P8 and P10 are done and archived; the tool repo is public. P9 waits only on P9.3.2 (owner). P12 (solar and battery
   what-if): spec, build and agent acceptance done (P12.1.1-P12.3.1 committed); only P12.3.2 (owner) remains.
   P13 (interactive what-if: `whatif-try`, `whatif-charge`, `whatif-serve`): spec, build and agent acceptance done
-  (P13.1.1-P13.3.1 committed and pushed on the owner's instruction of 2026-12-07); only P13.3.2 (owner) remains.
+  (P13.1.1-P13.3.1 committed and pushed on the owner's instruction of 2026-12-07); the owner confirmed P13.3.2 on
+  2026-12-08, so P13 is done. The README now leads with the what-if (a full-width tile, a top link, a comparison row).
   P11 is not scheduled.
 - P12.3.1 found and fixed one defect: on a single-rate season the default policy grid-charged and held all day, so the
   battery never discharged. Now a season gets grid charging and hold only where some charge is dearer (spec §4.3 as built).
@@ -725,7 +726,7 @@ the real location, candidates, push and backups.
   - Files: none.
   - Done when: the owner reports the report built in their workspace, the push and the backup.
 
-### P13: Interactive what-if 🔄
+### P13: Interactive what-if ✅
 
 From the brief `agent_docs/2026-12/2026-12-07_interactive-whatif-brief.md` (plan rev 21 adds the phase to §15): answer
 the P12 what-if on demand for a system that isn't in `whatif.yaml` yet, with solar-only battery charge and household
@@ -767,7 +768,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
   - Done when: the standard checks pass; the §7 security cases pass; the page loads and recalculates in a scratch demo.
   - Handover: `energatron whatif-serve` (port 8766; `adapters/http/whatif_app.py`, `static/whatif/{index.html,whatif.js,whatif.css}`), `security.middleware(access, post_paths=, policy=)` and `server.run_app` generalised (`serve` unchanged), README section and tile, CHANGELOG (4211 tests). Decision: the page builds a one-candidate `der_whatif_config` and the API answers the CLI envelope (`command: whatif-serve`). Watch: the app reads the workspace once; restart after a run.
 
-#### P13.3 Acceptance ⬜
+#### P13.3 Acceptance ✅
 - ✅ **P13.3.1** P13 acceptance (agent part).
   - Refs: the P13 spec §9 (agent).
   - Files: `TASKS.md`.
@@ -780,14 +781,18 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
     Pass.
   - Handover: P13 agent acceptance passed. Watch: a scratch folder delete is held by the permission hook, so use new
     folder names for scratch workspaces.
-- ⬜ **P13.3.2** Owner: try it.
+- ✅ **P13.3.2** Owner: try it.
   - Why: the real workspace, its quotes and the backups are the owner's.
   - Refs: the P13 spec §9 (owner).
-  - Files: none.
+  - Files: none (the agent also put the what-if at the top of `README.md` on the owner's request).
   - Done when: the owner reports the page served their workspace, and the backup.
+  - Result: the owner reported on 2026-12-08 that `whatif-serve` opened on their workspace and the iCloud backup ran fine.
+  - Handover: P13 done. The README's top now names the what-if: a full-width tile under "What you get", a link in the
+    top links, and a "Solar + battery quote check" row in "How it compares".
 
 ## Log (newest first)
 
+- 2026-12-08 · P13.3.2 · owner confirmed `whatif-serve` on their workspace and the backup; README leads with the what-if (tile, top link, comparison row) · owner · energatron-5000 `P13.3.2: record the owner's P13 check and lead the README with the what-if`
 - 2026-12-07 · P13.3.1 · agent acceptance passed (4211 tests; demo `whatif-try` equals `whatif`; `whatif-serve` token, page, trial, SIGINT exit 0; owner's workspace read-only checks; privacy scan clean) · self-review · energatron-5000 `P13.3.1: pass the P13 agent acceptance`
 - 2026-12-07 · P13.2.3 · `energatron whatif-serve`: a separate local server with the interactive page (Results, Solar charge, Your house, How it's worked out), strict CSP, compute-only POSTs; README; 4211 tests · self-review · energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`
 - 2026-12-07 · P13.2.2 · `Household` loaded once; `trial`, `sweep`, `charge`, `house`; `whatif-try` and `whatif-charge` read commands and API routes; README; 4199 tests · self-review · energatron-5000 `P13.2.2: add the live what-if service and the whatif-try and whatif-charge commands`
