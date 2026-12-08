@@ -461,6 +461,14 @@ def test_matching_and_redaction_match_the_package(value: str, match: str, text: 
         ("sub/.mcp.json", 1),  # only at the root
         ("config/x.json", 1),  # allowed in the workspace only
         ("src/x.py", 0),
+        # Owner decision 2026-12-08: README screenshots (synthetic demo data) are images under docs/images/.
+        ("docs/images/page.png", 0),
+        ("docs/images/sub/page.JPG", 0),
+        ("docs/images/page.jpeg", 0),
+        ("docs/images/data.csv", 1),  # images only
+        ("docs/images/archive.zip", 1),
+        ("docs/page.png", 1),  # only under docs/images/
+        ("notes/docs/images/page.png", 1),
     ],
 )
 def test_data_file_types_in_the_tool_repo(repo: Repo, path: str, code: int) -> None:
@@ -508,6 +516,7 @@ def test_container_types_in_the_workspace(tmp_path: Path, suffix: str) -> None:
         (".claude/settings.json", 0),
         (".mcp.json", 0),
         ("x.csv", 1),
+        ("docs/images/page.png", 1),  # README images are a tool-repo allowance only
     ],
 )
 def test_data_file_types_in_the_workspace(tmp_path: Path, path: str, code: int) -> None:

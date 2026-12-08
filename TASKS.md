@@ -99,7 +99,7 @@ Then clear the context and type `/next`.
 
 - Current: none
 - Last done: P13.3.2
-- Last commit: energatron-5000 `P13.3.2: record the owner's P13 check and lead the README with the what-if`
+- Last commit: energatron-5000 `README: showcase the what-if page with a demo screenshot`
 - Checks: pytest -q 4211 passed; ruff, pyright, lint-imports clean; privacy scan clean; pre-commit passed
 - Review: none
 - Next: P12.3.2 and P9.3.2 (owner) still open; P11 is not scheduled
@@ -792,6 +792,7 @@ page (`serve` stays script-free). Started on the owner's instruction of 2026-12-
 
 ## Log (newest first)
 
+- 2026-12-08 · ad hoc · README leads with a what-if page screenshot (synthetic demo workspace); guard allows `.png .jpg .jpeg` under `docs/images/` in the tool repo (owner decision, P0 spec rev 4) · owner · energatron-5000 `README: showcase the what-if page with a demo screenshot`
 - 2026-12-08 · P13.3.2 · owner confirmed `whatif-serve` on their workspace and the backup; README leads with the what-if (tile, top link, comparison row) · owner · energatron-5000 `P13.3.2: record the owner's P13 check and lead the README with the what-if`
 - 2026-12-07 · P13.3.1 · agent acceptance passed (4211 tests; demo `whatif-try` equals `whatif`; `whatif-serve` token, page, trial, SIGINT exit 0; owner's workspace read-only checks; privacy scan clean) · self-review · energatron-5000 `P13.3.1: pass the P13 agent acceptance`
 - 2026-12-07 · P13.2.3 · `energatron whatif-serve`: a separate local server with the interactive page (Results, Solar charge, Your house, How it's worked out), strict CSP, compute-only POSTs; README; 4211 tests · self-review · energatron-5000 `P13.2.3: add energatron whatif-serve, the interactive what-if page`

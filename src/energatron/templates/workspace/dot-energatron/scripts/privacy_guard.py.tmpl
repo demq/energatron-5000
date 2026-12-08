@@ -60,6 +60,7 @@ DATA_SUFFIXES = frozenset(
         ".gz", ".bz2", ".xz", ".zst", ".7z", ".tar", ".tgz", ".docx", ".xlsm", ".ods", ".odt",
     }
 )  # fmt: skip
+IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg"})
 REFRESH = "run `uv run energatron denylist` in the workspace"
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -297,6 +298,9 @@ def path_problems(path: str, mode: str) -> list[str]:
 
 def _data_allowed(path: str, mode: str) -> bool:
     if path.startswith("tests/fixtures/") or path in (".claude/settings.json", ".mcp.json"):
+        return True
+    # Owner decision 2026-12-08: README screenshots, taken on the synthetic demo workspace, live in docs/images/.
+    if mode == "tool" and path.startswith("docs/images/") and path.lower().endswith(tuple(IMAGE_SUFFIXES)):
         return True
     return mode == "workspace" and (
         path.startswith("config/") or path in (".energatron/code_fingerprint.json", ".energatron/template.json")
